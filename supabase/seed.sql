@@ -227,3 +227,18 @@ from (values
   ('CC030', false, 'Wings, popcorn or nuggets, fries, mayo. Feed the crew.', true, 30)
 ) as v(code, veg, d, best, s)
 where m.code = v.code;
+
+-- ── Stock defaults ────────────────────────────────────────────────────────────
+-- Reorder level = enough for 10 portions of the ingredient's biggest use. Safe to re-run.
+-- Stock starts at 0, so mark ingredients low without raising one alert each.
+alter table ingredients disable trigger ingredients_low_stock;
+update ingredients i set reorder_level = x.lvl
+from (
+  select r.ingredient_code, max(r.qty) * 10 as lvl
+  from recipes r join ingredients g on g.code = r.ingredient_code
+  where r.qty > 0 and not g.is_minor
+  group by r.ingredient_code
+) x
+where i.code = x.ingredient_code and i.reorder_level is null;
+update ingredients set is_low = (reorder_level is not null and stock_qty <= reorder_level);
+alter table ingredients enable trigger ingredients_low_stock;

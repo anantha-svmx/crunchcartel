@@ -23,6 +23,19 @@ Run these once, in order, in **Supabase → SQL Editor**:
 
 Changes show on the site within 60 seconds. Read feedback in **Table Editor → feedback**.
 
+### Menu & Stock module (owner app at `/owner`)
+
+1. Run `supabase/migrations/20261224000300_stock.sql` in the SQL Editor. It adds the stock ledger, alerts, the stock functions and a public `menu-photos` storage bucket. It also sets a default reorder level for each ingredient: enough for 10 portions of its biggest use.
+2. **Enter opening stock.** Every ingredient starts at 0, so every tracked item is **sold out on the website** until you do. Go to `/owner/stock` and press **Count** for each ingredient.
+3. Day to day:
+   - **Orders → Record order** for every WhatsApp, Swiggy and Zomato order. Stock is deducted using each item's recipe.
+   - **Add purchase** when stock comes in.
+   - **Wastage** when something is thrown away.
+   - **Count** at each stock-take. It corrects any drift.
+4. **Alerts** tells you when to switch an item OFF or ON in the Swiggy and Zomato partner apps. Tick each platform once you've done it. The website updates by itself.
+
+Rules: an item is **sold out** when the portions possible fall below **3**, and back **on** at 3 or more. To change the 3, edit `settings.min_portions` in Table Editor. Frying oil and seasoning (`is_minor`) never limit portions. Run the tests with `npm test`.
+
 ## 2. Vercel
 
 1. Sign in at vercel.com with GitHub → **Add New… → Project** → import `anantha-svmx/crunchcartel`.
