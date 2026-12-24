@@ -1,3 +1,15 @@
 @import "tailwindcss";
 @config "../tailwind.config.ts";
+
+html {
+  /* Room for the sticky header + category bar when jumping to #category. */
+  scroll-padding-top: 9.5rem;
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
 body { background: #0d0d0d; color: #f5f5f0; }
+
+::selection { background: #e8b04a; color: #0d0d0d; }

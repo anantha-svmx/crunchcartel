@@ -1,0 +1,98 @@
+# Crunch Cartel website: deploy guide
+
+Public site: `/`, `/menu`, `/about`, `/feedback`, `/contact`. Owner tools stay at `/owner/*` (not indexed).
+Canonical domain: **eatcrunchcartel.com**. Every other host 301-redirects to it.
+
+## 1. Database (Supabase)
+
+Run these once, in order, in **Supabase → SQL Editor**:
+
+1. `supabase/migrations/20261224000200_website.sql`: adds the website columns to `menu_items`, the `public_menu` view and the `feedback` table.
+2. The **Website fields** block at the end of `supabase/seed.sql`, from the `-- ── Website fields` line to the end. It sets veg flags, descriptions, bestsellers and sort order, and it is safe to re-run.
+   On a fresh database, `supabase db reset` runs all migrations and the whole seed for you.
+
+**The menu stays empty until you do this.** For each item you want to show, in **Table Editor → menu_items**:
+
+| Column | Set to |
+|---|---|
+| `direct_price_paise` | Price × 100, e.g. Rs 119 → `11900` |
+| `is_active` | `true` |
+| `allergens` | e.g. `gluten, egg, milk` (from the real recipe) |
+| `is_sold_out` | `true` when it runs out tonight, `false` next day |
+| `photo_url` | Optional. Upload to Storage → a **public** bucket, paste the public URL |
+
+Changes show on the site within 60 seconds. Read feedback in **Table Editor → feedback**.
+
+## 2. Vercel
+
+1. Sign in at vercel.com with GitHub → **Add New… → Project** → import `anantha-svmx/crunchcartel`.
+2. Framework preset: **Next.js** (auto). Leave build settings at their defaults.
+3. **Environment Variables** (Production and Preview):
+
+   | Name | Value |
+   |---|---|
+   | `NEXT_PUBLIC_SUPABASE_URL` | from Supabase → Project Settings → API |
+   | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | the **anon** key (never the service_role key) |
+   | `NEXT_PUBLIC_WHATSAPP_NUMBER` | `91` + your 10-digit number, digits only |
+   | `NEXT_PUBLIC_SWIGGY_URL` | leave empty until enrolled |
+   | `NEXT_PUBLIC_ZOMATO_URL` | leave empty until enrolled |
+
+4. **Deploy.** Every push to `main` redeploys automatically.
+5. When you get the Swiggy/Zomato links: add them as env vars, then **Deployments → ⋯ → Redeploy**. `NEXT_PUBLIC_*` values are baked in at build time.
+
+> Vercel's free Hobby plan is for non-commercial use only. A business site needs the **Pro** plan.
+
+## 3. Domains
+
+In **Vercel → Project → Settings → Domains**, add all four:
+
+| Domain | Setting in Vercel |
+|---|---|
+| `eatcrunchcartel.com` | Primary, no redirect |
+| `www.eatcrunchcartel.com` | Redirect to `eatcrunchcartel.com`, **301** |
+| `eatcrunchcartel.in` | Redirect to `eatcrunchcartel.com`, **301** |
+| `www.eatcrunchcartel.in` | Redirect to `eatcrunchcartel.com`, **301** |
+
+`next.config.ts` also sends a 301 for these hosts, as a backup in case one is added without the redirect setting.
+
+### DNS records (at your domain registrar)
+
+Add these for **each** domain (`.com` and `.in`). Delete any old A, AAAA or CNAME records on `@` and `www` first.
+
+| Type | Name/Host | Value | TTL |
+|---|---|---|---|
+| A | `@` | `76.76.21.21` | 3600 (or Auto) |
+| CNAME | `www` | `cname.vercel-dns.com` | 3600 (or Auto) |
+
+Vercel's Domains page shows the exact values for your project. If it shows different ones, such as a newer IP or a project-specific `…vercel-dns…` CNAME, **use Vercel's values**. Both work.
+
+- If the registrar has **CAA** records, add `0 issue "letsencrypt.org"` so Vercel can issue HTTPS certificates.
+- DNS usually takes minutes but can take up to 48 hours. Vercel shows **Valid Configuration** when it's done.
+
+Check the redirect from a terminal:
+```bash
+curl -sI https://eatcrunchcartel.in/menu | grep -iE "^(HTTP|location)"
+# HTTP/2 301
+# location: https://eatcrunchcartel.com/menu
+```
+
+## 4. After launch
+
+- Google Search Console: add `eatcrunchcartel.com` as a Domain property and submit `https://eatcrunchcartel.com/sitemap.xml`.
+- Check the structured data at https://search.google.com/test/rich-results with the home page URL.
+- Google Business Profile: set it up as a service-area business with the same four areas and hours.
+
+## 5. Test checklist
+
+Run on a real phone (360 px wide) and on desktop after each deploy.
+
+1. **Menu data:** set one item active with a price in Supabase. Within 60 s it shows on `/menu` with the right name, portion, `Rs` price and veg/non-veg mark. Set it inactive and it disappears.
+2. **Sold out:** set `is_sold_out = true`. The tile shows the red **Sold out** label, a grey photo, a muted name and price, a disabled "Sold out" button, and it moves to the end of its category. It also drops out of Home bestsellers.
+3. **Veg filter:** turn on **Veg only**. Only green-circle items remain, the URL ends in `?veg=1`, and reloading keeps the filter. Categories with no veg items disappear.
+4. **Order buttons:** WhatsApp opens a chat with the right number and the item name already typed. Swiggy/Zomato read "soon" until their links are set, then open the right store page.
+5. **Feedback:** submitting empty shows errors. A valid submission shows "Thanks", and the row appears in Supabase `feedback`. Feedback rows can't be read with the anon key (`curl` the REST URL with the anon key and get `[]` or an error).
+6. **Redirects:** `http://` and `https://` for `eatcrunchcartel.in`, `www.eatcrunchcartel.in` and `www.eatcrunchcartel.com` all return **301** to the same path on `https://eatcrunchcartel.com`.
+7. **Lighthouse (mobile)** on `/` and `/menu`: Performance, Accessibility, Best Practices and SEO all **≥ 90**. Re-check after adding real photos.
+8. **SEO:** `/sitemap.xml` lists 5 URLs, `/robots.txt` blocks `/owner`, each page has its own title and canonical URL, and sharing the link on WhatsApp shows the gold Crunch Cartel preview card.
+9. **Schema:** Google's Rich Results Test finds a valid **Restaurant** with hours 12:00–22:00 and the four areas served.
+10. **Accessibility:** tab through every page. The focus ring is visible on every link, button and form field. With reduced motion on (iOS: Settings → Accessibility → Motion), buttons don't shrink on press. The FSSAI number shows in the footer on every page.

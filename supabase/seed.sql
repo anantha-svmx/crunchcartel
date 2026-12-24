@@ -178,3 +178,52 @@ insert into channels (code,commission_bps,gateway_bps) values
   ('zomato',3000,0);
 
 insert into settings (id) values (1);
+
+-- ── Website fields ────────────────────────────────────────────────────────────
+-- From 05_menu_master.csv (veg/non-veg, order) and 08_brand_guide.md (descriptions, bestsellers).
+-- Updates only, so it is safe to re-run on a database that is already seeded.
+-- Deliberately NOT set here: prices, is_active (all N in the CSV) and allergens (need real recipes).
+-- Descriptions for codes not in the brand guide are draft copy: check before going live.
+
+update categories c set sort_order = v.s
+from (values
+  ('Chicken snacks', 1), ('Fries', 2), ('Burgers', 3), ('Momos (fried)', 4),
+  ('Samosas', 5), ('Spring rolls', 6), ('Sandwich & toast', 7), ('Combos', 8)
+) as v(n, s)
+where c.name = v.n;
+
+update menu_items m
+set is_veg = v.veg, description = v.d, is_bestseller = v.best, sort_order = v.s
+from (values
+  ('CC001', false, 'Small bites, big crunch. Built for one more episode.', true, 1),
+  ('CC002', false, 'The popcorn you know, with a peri peri punch.', true, 2),
+  ('CC003', false, 'Eight nuggets, one dip. Share them or don''t.', false, 3),
+  ('CC004', false, 'Long, crisp and made for dunking.', true, 4),
+  ('CC005', false, 'Our strips, with a peri peri kick.', false, 5),
+  ('CC006', false, 'Crisp outside, cheesy chicken inside.', false, 6),
+  ('CC007', false, 'Bone-in, crisp-edged, zero table manners required.', true, 7),
+  ('CC008', true,  'Salted, crisp, no fuss.', false, 8),
+  ('CC009', true,  'Fries with attitude. Sharing is your call.', true, 9),
+  ('CC010', true,  'Fries under sauce and toppings. Bring a fork.', true, 10),
+  ('CC011', true,  'Crisp veg patty in a soft bun.', false, 11),
+  ('CC012', false, 'Crisp chicken patty, soft bun, done.', false, 12),
+  ('CC013', false, 'Two crispy strips in a bun. The late-shift fix.', true, 13),
+  ('CC014', true,  'Fried momos, veg inside, chutney on the side.', false, 14),
+  ('CC015', true,  'Fried momos with corn and cheese inside.', false, 15),
+  ('CC016', true,  'Fried momos, paneer tikka inside, chutney on the side.', true, 16),
+  ('CC017', false, 'Crisp outside, chicken inside, gone in minutes.', true, 17),
+  ('CC018', false, 'Chicken momos with a peri peri kick.', false, 18),
+  ('CC019', false, 'Fried momos, chicken tikka inside.', false, 19),
+  ('CC020', true,  'Six mini samosas, onion filling.', false, 20),
+  ('CC021', false, 'Four mini samosas, spiced chicken inside.', false, 21),
+  ('CC022', true,  'One crisp roll, cut in four.', false, 22),
+  ('CC023', false, 'One crisp chicken roll, cut in four.', false, 23),
+  ('CC024', true,  'Three-layer veg sandwich. Simple and solid.', false, 24),
+  ('CC025', true,  'The veg sandwich, plus a slice of cheese.', false, 25),
+  ('CC026', true,  'Four slices, toasted in ghee.', false, 26),
+  ('CC027', true,  'Veg burger and peri peri fries. Your opening move.', false, 27),
+  ('CC028', false, 'Chicken burger, peri peri fries, mayo.', false, 28),
+  ('CC029', false, 'Strips, nuggets, mayo. Built for the innings break.', false, 29),
+  ('CC030', false, 'Wings, popcorn or nuggets, fries, mayo. Feed the crew.', true, 30)
+) as v(code, veg, d, best, s)
+where m.code = v.code;
