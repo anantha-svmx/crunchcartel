@@ -88,7 +88,7 @@ export default async function HomePage() {
         <ol className="mt-4 grid gap-4 md:grid-cols-3 md:gap-6">
           {[
             ["Pick", "Browse the menu. Veg only? Flip the switch."],
-            ["Order", "WhatsApp us, or find us on Swiggy and Zomato."],
+            ["Order", "WhatsApp us and pay by UPI QR, or find us on Swiggy and Zomato."],
             ["Crunch", "Your order goes in the fryer and out to your door."],
           ].map(([title, text], i) => (
             <li key={title} className={card}>

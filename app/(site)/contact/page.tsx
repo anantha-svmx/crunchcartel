@@ -14,7 +14,7 @@ export default function ContactPage() {
   return (
     <div className={`${container} pt-8`}>
       <h1 className="font-display text-h1 md:text-[3.5rem]">Contact</h1>
-      <p className="mt-2 text-body-lg text-muted">Delivery only. Fastest reply is on WhatsApp.</p>
+      <p className="mt-2 text-body-lg text-muted">Delivery only. Order on WhatsApp and pay by UPI: we send you a QR code in the chat.</p>
 
       <OrderButtons className="mt-6 max-w-xl" />
 
