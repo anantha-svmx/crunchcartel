@@ -65,27 +65,29 @@ Rules: an item is **sold out** when the portions possible fall below **3**, and 
 
 ## 3. Domains
 
-In **Vercel → Project → Settings → Domains**, add all four:
+The site's canonical address is **`https://eatcrunchcartel.com`** (no `www`): the code's canonical tags, sitemap and share cards all use it. Redirects are set **only here in Vercel**, not in the code.
+
+In **Vercel → Project → Settings → Domains**, add all four and set each one like this. Click a domain's **Edit** to change it.
 
 | Domain | Setting in Vercel |
 |---|---|
-| `eatcrunchcartel.com` | Primary, no redirect |
-| `www.eatcrunchcartel.com` | Redirect to `eatcrunchcartel.com`, **301** |
-| `eatcrunchcartel.in` | Redirect to `eatcrunchcartel.com`, **301** |
-| `www.eatcrunchcartel.in` | Redirect to `eatcrunchcartel.com`, **301** |
+| `eatcrunchcartel.com` | **Connect to an environment: Production**. No redirect. |
+| `www.eatcrunchcartel.com` | **Redirect to** `eatcrunchcartel.com`, status **301** |
+| `eatcrunchcartel.in` | **Redirect to** `eatcrunchcartel.com`, status **301** |
+| `www.eatcrunchcartel.in` | **Redirect to** `eatcrunchcartel.com`, status **301** |
 
-`next.config.ts` also sends a 301 for these hosts, as a backup in case one is added without the redirect setting.
+> **Watch out:** when you add `eatcrunchcartel.com`, Vercel suggests redirecting it to `www.eatcrunchcartel.com`. Don't accept that. If `eatcrunchcartel.com` shows "Redirects to www…", edit it to **no redirect**. Every redirect must point at `eatcrunchcartel.com`, and nothing may redirect away from it.
 
 ### DNS records (at your domain registrar)
 
-Add these for **each** domain (`.com` and `.in`). Delete any old A, AAAA or CNAME records on `@` and `www` first.
+**Use the exact values Vercel shows** on the Domains page for each domain. Vercel's recommended values change over time and can be specific to your project. At the time of writing they were:
 
 | Type | Name/Host | Value | TTL |
 |---|---|---|---|
-| A | `@` | `76.76.21.21` | 3600 (or Auto) |
-| CNAME | `www` | `cname.vercel-dns.com` | 3600 (or Auto) |
+| A | `@` | `216.198.79.1` | Auto / 3600 |
+| CNAME | `www` | `cname.vercel-dns.com` (or the project-specific `…vercel-dns-0xx.com` Vercel shows) | Auto / 3600 |
 
-Vercel's Domains page shows the exact values for your project. If it shows different ones, such as a newer IP or a project-specific `…vercel-dns…` CNAME, **use Vercel's values**. Both work.
+Add both records for `.com` and for `.in`. Delete any other A, AAAA or CNAME records on `@` and `www` first, such as the registrar's "parked" page. Older guides list `76.76.21.21` for the A record. It still works, but follow what Vercel shows you.
 
 - If the registrar has **CAA** records, add `0 issue "letsencrypt.org"` so Vercel can issue HTTPS certificates.
 - DNS usually takes minutes but can take up to 48 hours. Vercel shows **Valid Configuration** when it's done.
@@ -96,6 +98,16 @@ curl -sI https://eatcrunchcartel.in/menu | grep -iE "^(HTTP|location)"
 # HTTP/2 301
 # location: https://eatcrunchcartel.com/menu
 ```
+
+**Test from a phone on mobile data, not the office laptop.** The office network's Zscaler proxy intercepts new domains, and from that network every URL above shows a `gateway.zscalertwo.net` redirect instead of your site.
+
+**`ERR_TOO_MANY_REDIRECTS`?** Two rules are sending visitors back and forth. Check that:
+
+1. `eatcrunchcartel.com` in Vercel has **no redirect**, and every other domain redirects **to** it.
+2. You're on a deploy made after the host redirects were removed from `next.config.ts`.
+3. If the domain's DNS is on **Cloudflare**, the records are **DNS only** (grey cloud), or SSL/TLS mode is **Full**. "Flexible" mode loops with Vercel.
+
+After fixing, clear the browser's cache for the site, or test in a private window: browsers remember 301 redirects.
 
 ## 4. After launch
 
