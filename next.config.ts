@@ -17,13 +17,12 @@ const nextConfig: NextConfig = {
       : [],
   },
   async redirects() {
-    const owner = { source: "/owner", destination: "/owner/menu", permanent: false };
-    return [owner, ...otherHosts.map((host) => ({
+    return otherHosts.map((host) => ({
       source: "/:path*",
       has: [{ type: "host" as const, value: host }],
       destination: `${CANONICAL}/:path*`,
       statusCode: 301 as const,
-    }))];
+    }));
   },
 };
 

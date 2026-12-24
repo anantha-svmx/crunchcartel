@@ -1,43 +1,19 @@
 // Runs the real migrations + seed in PGlite (Postgres in WASM) and checks the stock triggers,
 // alerts and server functions against the same worked examples as lib/stock.test.ts.
-import { PGlite } from "@electric-sql/pglite";
-import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import type { PGlite } from "@electric-sql/pglite";
 import { beforeEach, describe, expect, it } from "vitest";
-
-const ROOT = join(__dirname, "..");
-
-// The bits of Supabase the migrations rely on.
-const SUPABASE_STUBS = `
-  create role anon nologin;
-  create role authenticated nologin;
-  create schema auth;
-  create function auth.jwt() returns jsonb language sql stable as
-    $$ select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb $$;
-  create function auth.uid() returns uuid language sql stable as
-    $$ select nullif(auth.jwt()->>'sub', '')::uuid $$;
-  create publication supabase_realtime;
-`;
+import { all as allQ, asStranger as stranger, asUnlockedOwner, freshDb, one as oneQ } from "./harness";
 
 let db: PGlite;
 
 async function fresh() {
-  db = new PGlite();
-  await db.exec(SUPABASE_STUBS);
-  const dir = join(ROOT, "migrations");
-  for (const f of readdirSync(dir).filter((f) => f.endsWith(".sql")).sort()) {
-    await db.exec(readFileSync(join(dir, f), "utf8"));
-  }
-  await db.exec(readFileSync(join(ROOT, "seed.sql"), "utf8"));
-  await asOwner();
+  db = await freshDb();
+  await asUnlockedOwner(db);
 }
 
-const asOwner = () =>
-  db.exec(`select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-000000000001","app_metadata":{"role":"owner"}}', false)`);
-const asStranger = () => db.exec(`select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-000000000002"}', false)`);
-
-const one = async <T>(sql: string, params: unknown[] = []) => (await db.query<T>(sql, params)).rows[0];
-const all = async <T>(sql: string, params: unknown[] = []) => (await db.query<T>(sql, params)).rows;
+const asStranger = () => stranger(db);
+const one = <T>(sql: string, params: unknown[] = []) => oneQ<T>(db, sql, params);
+const all = <T>(sql: string, params: unknown[] = []) => allQ<T>(db, sql, params);
 
 const count = (code: string, qty: number) => db.query("select set_stock_count($1, $2)", [code, qty]);
 const portions = async (code: string) => (await one<{ p: number | null }>("select portions_possible($1) as p", [code])).p;
@@ -104,7 +80,7 @@ describe("worked example 2: Sixer Combo", () => {
     expect(await portions("CC030")).toBe(4);
     await db.exec("update alerts set swiggy_done = true, zomato_done = true");
 
-    await db.query(`select record_order('swiggy', '[{"menu_code":"CC030","qty":2}]')`);
+    await db.query(`select create_order('swiggy', '[{"menu_code":"CC030","qty":2}]', 59800, 'SW-1')`);
 
     const stock = await all<{ code: string; stock_qty: string }>(
       "select code, stock_qty::text from ingredients where code in ('ING002','ING011','ING003','ING001') order by code",
@@ -117,14 +93,14 @@ describe("worked example 2: Sixer Combo", () => {
     expect((await openAlerts()).filter((a) => a.menu_code === "CC030").map((a) => a.kind)).toEqual(["item_off"]);
   });
 
-  it("voiding the order puts the stock back and cancels the unticked OFF alert", async () => {
+  it("cancelling a new order puts the stock back and cancels the unticked OFF alert", async () => {
     await activate("CC030");
     for (const [code, qty] of [["ING002", 1100], ["ING011", 450], ["ING003", 2500], ["ING001", 1000]] as const) {
       await count(code, qty);
     }
     await db.exec("update alerts set swiggy_done = true, zomato_done = true");
-    const { id } = await one<{ id: number }>(`select record_order('direct', '[{"menu_code":"CC030","qty":2}]') as id`);
-    await db.query("select void_order($1)", [id]);
+    const { id } = await one<{ id: number }>(`select create_order('direct', '[{"menu_code":"CC030","qty":2}]', 59800) as id`);
+    await db.query("select set_order_status($1, 'cancelled')", [id]);
 
     expect(await portions("CC030")).toBe(4);
     expect(await item("CC030")).toEqual({ is_sold_out: false, stock_ok: true });
@@ -211,7 +187,7 @@ describe("alert rules", () => {
 describe("ledger and access", () => {
   it("every movement records the stock after it", async () => {
     await count("ING011", 1000);
-    await db.query(`select record_order('zomato', '[{"menu_code":"CC001","qty":1}]')`);
+    await db.query(`select create_order('zomato', '[{"menu_code":"CC001","qty":1}]', 12900, 'ZO-1')`);
     const rows = await all<{ kind: string; delta: string; stock_after: string }>(
       "select kind, delta::text, stock_after::text from stock_movements where ingredient_code = 'ING011' order by id",
     );
@@ -231,6 +207,6 @@ describe("ledger and access", () => {
   it("non-owners cannot call the stock functions", async () => {
     await asStranger();
     await expect(db.query("select set_stock_count('ING001', 10)")).rejects.toThrow(/Owner only/);
-    await expect(db.query(`select record_order('direct', '[{"menu_code":"CC001","qty":1}]')`)).rejects.toThrow(/Owner only/);
+    await expect(db.query(`select create_order('direct', '[{"menu_code":"CC001","qty":1}]', 12900)`)).rejects.toThrow(/Owner only/);
   });
 });

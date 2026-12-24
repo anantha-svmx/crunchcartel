@@ -6,20 +6,26 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase/client";
 import { btn, container } from "@/lib/ui";
-import { field } from "./ui";
+import { lockAndSignOut, PinScreen, usePinStatus } from "./PinGate";
+import { ErrorText, field } from "./ui";
 import { useLive } from "./useLive";
 
 const NAV = [
+  { href: "/owner", label: "Dashboard" },
+  { href: "/owner/orders", label: "New order" },
+  { href: "/owner/orders/import", label: "Import" },
   { href: "/owner/menu", label: "Menu" },
   { href: "/owner/stock", label: "Stock" },
   { href: "/owner/stock/purchase", label: "Add purchase" },
   { href: "/owner/stock/wastage", label: "Wastage" },
-  { href: "/owner/orders", label: "Orders" },
   { href: "/owner/alerts", label: "Alerts" },
   { href: "/owner/costing", label: "Costing" },
 ];
 
-/** Sign-in gate and navigation for every /owner page. The database enforces owner-only access too. */
+/**
+ * Sign-in, owner role and PIN gates, then navigation, for every /owner page.
+ * The database enforces the same rules: a locked session sees no owner data.
+ */
 export function OwnerShell({ children }: { children: React.ReactNode }) {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
 
@@ -42,15 +48,24 @@ export function OwnerShell({ children }: { children: React.ReactNode }) {
       </main>
     );
   }
+  // A new password sign-in remounts, so the PIN status is fetched again.
+  return <Unlocked key={`${session.user.id}:${session.user.last_sign_in_at}`}>{children}</Unlocked>;
+}
+
+function Unlocked({ children }: { children: React.ReactNode }) {
+  const { status, error, check } = usePinStatus();
+  if (error && !status) return <main className="mx-auto max-w-sm p-6"><ErrorText>{error}</ErrorText></main>;
+  if (!status) return <p className="p-6 text-muted">Checking PIN…</p>;
+  if (!status.unlocked) return <PinScreen status={status} onDone={check} />;
   return (
     <>
-      <OwnerNav />
+      <OwnerNav onLock={async () => { await supabase.rpc("lock_owner"); await check(); }} />
       <main className={`${container} pb-16 pt-6`}>{children}</main>
     </>
   );
 }
 
-function OwnerNav() {
+function OwnerNav({ onLock }: { onLock: () => void }) {
   const pathname = usePathname();
   const { data: openAlerts } = useLive(async () => {
     const { count, error } = await supabase.from("alerts").select("id", { count: "exact", head: true }).is("resolved_at", null);
@@ -59,7 +74,8 @@ function OwnerNav() {
   }, ["alerts"]);
 
   // Longest matching prefix wins, so /owner/stock/purchase doesn't also light up "Stock".
-  const active = NAV.filter((n) => pathname === n.href || pathname.startsWith(`${n.href}/`)).sort(
+  // Dashboard (/owner) only matches exactly.
+  const active = NAV.filter((n) => pathname === n.href || (n.href !== "/owner" && pathname.startsWith(`${n.href}/`))).sort(
     (a, b) => b.href.length - a.href.length,
   )[0]?.href;
 
@@ -92,7 +108,14 @@ function OwnerNav() {
         </nav>
         <button
           type="button"
-          onClick={() => supabase.auth.signOut()}
+          onClick={onLock}
+          className="min-h-11 whitespace-nowrap rounded-control px-3 text-small font-semibold text-text hover:bg-surface-2"
+        >
+          Lock
+        </button>
+        <button
+          type="button"
+          onClick={lockAndSignOut}
           className="min-h-11 whitespace-nowrap rounded-control px-3 text-small text-muted hover:text-text"
         >
           Sign out

@@ -34,6 +34,14 @@ Changes show on the site within 60 seconds. Read feedback in **Table Editor → 
    - **Count** at each stock-take. It corrects any drift.
 4. **Alerts** tells you when to switch an item OFF or ON in the Swiggy and Zomato partner apps. Tick each platform once you've done it. The website updates by itself.
 
+### Owner dashboard, orders and PIN (`/owner`)
+
+1. Run `supabase/migrations/20261225000100_orders_dashboard.sql`. **Every owner screen will ask for a PIN after this**, including Costing.
+2. Open `/owner`, sign in with your email and password, and set a 4–8 digit PIN. Each device needs the PIN once every 12 hours, or again after you press **Lock**.
+3. Forgot the PIN: sign out, sign back in with your password, then choose "Forgot PIN?" within 10 minutes.
+4. Swiggy/Zomato orders: quick-enter each one at **New order**. Each night, export the orders CSV from the partner dashboard and upload it at **Import**. Re-importing never doubles orders or stock.
+5. The test plan is in `docs/owner-dashboard-test-plan.md`.
+
 Rules: an item is **sold out** when the portions possible fall below **3**, and back **on** at 3 or more. To change the 3, edit `settings.min_portions` in Table Editor. Frying oil and seasoning (`is_minor`) never limit portions. Run the tests with `npm test`.
 
 ## 2. Vercel
