@@ -15,6 +15,8 @@ const SUPABASE_STUBS = `
     $$ select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb $$;
   create function auth.uid() returns uuid language sql stable as
     $$ select nullif(auth.jwt()->>'sub', '')::uuid $$;
+  grant usage on schema auth to anon, authenticated;
+  grant execute on all functions in schema auth to anon, authenticated;
   create publication supabase_realtime;
 `;
 
@@ -60,5 +62,7 @@ export async function asUnlockedOwner(db: PGlite) {
   ]);
 }
 
-export const one = async <T>(db: PGlite, sql: string, params: unknown[] = []) => (await db.query<T>(sql, params)).rows[0];
-export const all = async <T>(db: PGlite, sql: string, params: unknown[] = []) => (await db.query<T>(sql, params)).rows;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- test rows are checked by value
+type Row = Record<string, any>;
+export const one = async <T = Row>(db: PGlite, sql: string, params: unknown[] = []) => (await db.query<T>(sql, params)).rows[0];
+export const all = async <T = Row>(db: PGlite, sql: string, params: unknown[] = []) => (await db.query<T>(sql, params)).rows;

@@ -19,6 +19,7 @@ const NAV = [
   { href: "/owner/stock/purchase", label: "Add purchase" },
   { href: "/owner/stock/wastage", label: "Wastage" },
   { href: "/owner/alerts", label: "Alerts" },
+  { href: "/owner/reports", label: "Reports" },
   { href: "/owner/costing", label: "Costing" },
 ];
 

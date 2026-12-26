@@ -42,6 +42,12 @@ Changes show on the site within 60 seconds. Read feedback in **Table Editor → 
 4. Swiggy/Zomato orders: quick-enter each one at **New order**. Each night, export the orders CSV from the partner dashboard and upload it at **Import**. Re-importing never doubles orders or stock.
 5. The test plan is in `docs/owner-dashboard-test-plan.md`.
 
+### Sales reports (`/owner/reports`)
+
+1. Run `supabase/migrations/20261226000100_reports.sql`. It stamps commission, gateway fees and item costs on every order (existing orders get today's rates), and adds settlements, the report views and the daily summary.
+2. Want to try it with sample numbers first? Run `supabase/samples/dummy_sales.sql` (4 weeks of made-up orders, 23 Nov – 20 Dec 2026, tagged `[dummy]`). The clean-up lines are at the bottom of that file. It doesn't touch stock.
+3. Nightly WhatsApp / email summary (optional): see `docs/sales-reports.md` → "Daily summary".
+
 Rules: an item is **sold out** when the portions possible fall below **3**, and back **on** at 3 or more. To change the 3, edit `settings.min_portions` in Table Editor. Frying oil and seasoning (`is_minor`) never limit portions. Run the tests with `npm test`.
 
 ## 2. Vercel
@@ -57,6 +63,15 @@ Rules: an item is **sold out** when the portions possible fall below **3**, and 
    | `NEXT_PUBLIC_WHATSAPP_NUMBER` | `91` + your 10-digit number, digits only |
    | `NEXT_PUBLIC_SWIGGY_URL` | leave empty until enrolled |
    | `NEXT_PUBLIC_ZOMATO_URL` | leave empty until enrolled |
+
+   Only for the nightly sales summary (all optional, server-only, never `NEXT_PUBLIC_`):
+
+   | Name | Value |
+   |---|---|
+   | `CRON_SECRET` | any long random string (Vercel sends it to the job) |
+   | `REPORT_JOB_KEY` | from **Reports → Daily summary → Set up automatic sending** |
+   | `RESEND_API_KEY`, `REPORT_EMAIL_FROM`, `REPORT_EMAIL_TO` | for email |
+   | `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `REPORT_WHATSAPP_TO` | for WhatsApp |
 
 4. **Deploy.** Every push to `main` redeploys automatically.
 5. When you get the Swiggy/Zomato links: add them as env vars, then **Deployments → ⋯ → Redeploy**. `NEXT_PUBLIC_*` values are baked in at build time.

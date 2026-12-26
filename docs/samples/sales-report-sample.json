@@ -1,0 +1,2464 @@
+{
+  "from": "2026-11-23",
+  "to": "2026-12-20",
+  "grain": "week",
+  "generatedAt": "2026-12-21T04:30:00.000Z",
+  "reconTolPaise": 5000,
+  "redFlagBps": 2000,
+  "sales": [
+    {
+      "period_start": "2026-11-23",
+      "channel": "direct",
+      "orders": 21,
+      "gross_paise": 647200,
+      "commission_paise": 0,
+      "gateway_paise": 6472,
+      "net_paise": 640728,
+      "aov_paise": 30819
+    },
+    {
+      "period_start": "2026-11-23",
+      "channel": "swiggy",
+      "orders": 55,
+      "gross_paise": 1598688,
+      "commission_paise": 479607,
+      "gateway_paise": 0,
+      "net_paise": 1119081,
+      "aov_paise": 29067
+    },
+    {
+      "period_start": "2026-11-23",
+      "channel": "zomato",
+      "orders": 42,
+      "gross_paise": 1122972,
+      "commission_paise": 336894,
+      "gateway_paise": 0,
+      "net_paise": 786078,
+      "aov_paise": 26737
+    },
+    {
+      "period_start": "2026-11-30",
+      "channel": "direct",
+      "orders": 17,
+      "gross_paise": 403500,
+      "commission_paise": 0,
+      "gateway_paise": 4035,
+      "net_paise": 399465,
+      "aov_paise": 23735
+    },
+    {
+      "period_start": "2026-11-30",
+      "channel": "swiggy",
+      "orders": 49,
+      "gross_paise": 1444032,
+      "commission_paise": 433211,
+      "gateway_paise": 0,
+      "net_paise": 1010821,
+      "aov_paise": 29470
+    },
+    {
+      "period_start": "2026-11-30",
+      "channel": "zomato",
+      "orders": 49,
+      "gross_paise": 1237320,
+      "commission_paise": 371197,
+      "gateway_paise": 0,
+      "net_paise": 866123,
+      "aov_paise": 25251
+    },
+    {
+      "period_start": "2026-12-07",
+      "channel": "direct",
+      "orders": 22,
+      "gross_paise": 629800,
+      "commission_paise": 0,
+      "gateway_paise": 6298,
+      "net_paise": 623502,
+      "aov_paise": 28627
+    },
+    {
+      "period_start": "2026-12-07",
+      "channel": "swiggy",
+      "orders": 47,
+      "gross_paise": 1236144,
+      "commission_paise": 370845,
+      "gateway_paise": 0,
+      "net_paise": 865299,
+      "aov_paise": 26301
+    },
+    {
+      "period_start": "2026-12-07",
+      "channel": "zomato",
+      "orders": 43,
+      "gross_paise": 1151268,
+      "commission_paise": 345384,
+      "gateway_paise": 0,
+      "net_paise": 805884,
+      "aov_paise": 26774
+    },
+    {
+      "period_start": "2026-12-14",
+      "channel": "direct",
+      "orders": 26,
+      "gross_paise": 615300,
+      "commission_paise": 0,
+      "gateway_paise": 6153,
+      "net_paise": 609147,
+      "aov_paise": 23665
+    },
+    {
+      "period_start": "2026-12-14",
+      "channel": "swiggy",
+      "orders": 60,
+      "gross_paise": 2004420,
+      "commission_paise": 601327,
+      "gateway_paise": 0,
+      "net_paise": 1403093,
+      "aov_paise": 33407
+    },
+    {
+      "period_start": "2026-12-14",
+      "channel": "zomato",
+      "orders": 38,
+      "gross_paise": 989064,
+      "commission_paise": 296722,
+      "gateway_paise": 0,
+      "net_paise": 692342,
+      "aov_paise": 26028
+    }
+  ],
+  "items": [
+    {
+      "menu_code": "CC030",
+      "name": "Sixer Combo",
+      "channel": "swiggy",
+      "qty": 24,
+      "gross_paise": 843180,
+      "fees_paise": 252954,
+      "net_paise": 590226,
+      "cost_paise": 384792,
+      "margin_paise": 205434,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC030",
+      "name": "Sixer Combo",
+      "channel": "zomato",
+      "qty": 18,
+      "gross_paise": 645840,
+      "fees_paise": 193752,
+      "net_paise": 452088,
+      "cost_paise": 288594,
+      "margin_paise": 163494,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC030",
+      "name": "Sixer Combo",
+      "channel": "direct",
+      "qty": 14,
+      "gross_paise": 418600,
+      "fees_paise": 4186,
+      "net_paise": 414414,
+      "cost_paise": 224462,
+      "margin_paise": 189952,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC007",
+      "name": "Chicken Wings",
+      "channel": "swiggy",
+      "qty": 23,
+      "gross_paise": 404088,
+      "fees_paise": 121226,
+      "net_paise": 282862,
+      "cost_paise": 245502,
+      "margin_paise": 37360,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC010",
+      "name": "Loaded Fries",
+      "channel": "swiggy",
+      "qty": 28,
+      "gross_paise": 362316,
+      "fees_paise": 108695,
+      "net_paise": 253621,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 28
+    },
+    {
+      "menu_code": "CC029",
+      "name": "Wicket Break Combo",
+      "channel": "swiggy",
+      "qty": 13,
+      "gross_paise": 354492,
+      "fees_paise": 106348,
+      "net_paise": 248144,
+      "cost_paise": 206947,
+      "margin_paise": 41197,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC028",
+      "name": "Power Play Combo",
+      "channel": "swiggy",
+      "qty": 16,
+      "gross_paise": 347004,
+      "fees_paise": 104102,
+      "net_paise": 242902,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 16
+    },
+    {
+      "menu_code": "CC004",
+      "name": "Chicken Strips",
+      "channel": "swiggy",
+      "qty": 21,
+      "gross_paise": 335268,
+      "fees_paise": 100580,
+      "net_paise": 234688,
+      "cost_paise": 219828,
+      "margin_paise": 14860,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC016",
+      "name": "Paneer Tikka Momos",
+      "channel": "swiggy",
+      "qty": 20,
+      "gross_paise": 309600,
+      "fees_paise": 92880,
+      "net_paise": 216720,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 20
+    },
+    {
+      "menu_code": "CC017",
+      "name": "Chicken Momos",
+      "channel": "swiggy",
+      "qty": 22,
+      "gross_paise": 305592,
+      "fees_paise": 91678,
+      "net_paise": 213914,
+      "cost_paise": 173492,
+      "margin_paise": 40422,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC013",
+      "name": "Crispy Chicken Burger",
+      "channel": "swiggy",
+      "qty": 19,
+      "gross_paise": 305244,
+      "fees_paise": 91573,
+      "net_paise": 213671,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 19
+    },
+    {
+      "menu_code": "CC009",
+      "name": "Peri Peri Fries",
+      "channel": "swiggy",
+      "qty": 26,
+      "gross_paise": 304128,
+      "fees_paise": 91238,
+      "net_paise": 212890,
+      "cost_paise": 104494,
+      "margin_paise": 108396,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC013",
+      "name": "Crispy Chicken Burger",
+      "channel": "zomato",
+      "qty": 18,
+      "gross_paise": 296904,
+      "fees_paise": 89072,
+      "net_paise": 207832,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 18
+    },
+    {
+      "menu_code": "CC002",
+      "name": "Chicken Peri Peri Popcorn",
+      "channel": "zomato",
+      "qty": 20,
+      "gross_paise": 272748,
+      "fees_paise": 81826,
+      "net_paise": 190923,
+      "cost_paise": 169140,
+      "margin_paise": 21783,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC004",
+      "name": "Chicken Strips",
+      "channel": "zomato",
+      "qty": 16,
+      "gross_paise": 261876,
+      "fees_paise": 78563,
+      "net_paise": 183313,
+      "cost_paise": 167488,
+      "margin_paise": 15825,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC017",
+      "name": "Chicken Momos",
+      "channel": "zomato",
+      "qty": 19,
+      "gross_paise": 261324,
+      "fees_paise": 78398,
+      "net_paise": 182926,
+      "cost_paise": 149834,
+      "margin_paise": 33092,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC028",
+      "name": "Power Play Combo",
+      "channel": "zomato",
+      "qty": 11,
+      "gross_paise": 247212,
+      "fees_paise": 74164,
+      "net_paise": 173048,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 11
+    },
+    {
+      "menu_code": "CC001",
+      "name": "Chicken Popcorn",
+      "channel": "zomato",
+      "qty": 19,
+      "gross_paise": 247212,
+      "fees_paise": 74164,
+      "net_paise": 173048,
+      "cost_paise": 160683,
+      "margin_paise": 12365,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC016",
+      "name": "Paneer Tikka Momos",
+      "channel": "zomato",
+      "qty": 15,
+      "gross_paise": 229104,
+      "fees_paise": 68731,
+      "net_paise": 160373,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 15
+    },
+    {
+      "menu_code": "CC022",
+      "name": "Veg Spring Roll",
+      "channel": "swiggy",
+      "qty": 20,
+      "gross_paise": 220020,
+      "fees_paise": 66006,
+      "net_paise": 154014,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 20
+    },
+    {
+      "menu_code": "CC001",
+      "name": "Chicken Popcorn",
+      "channel": "swiggy",
+      "qty": 17,
+      "gross_paise": 213204,
+      "fees_paise": 63961,
+      "net_paise": 149243,
+      "cost_paise": 143769,
+      "margin_paise": 5474,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC019",
+      "name": "Chicken Tikka Momos",
+      "channel": "swiggy",
+      "qty": 13,
+      "gross_paise": 210168,
+      "fees_paise": 63051,
+      "net_paise": 147117,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 13
+    },
+    {
+      "menu_code": "CC009",
+      "name": "Peri Peri Fries",
+      "channel": "zomato",
+      "qty": 18,
+      "gross_paise": 206712,
+      "fees_paise": 62015,
+      "net_paise": 144697,
+      "cost_paise": 72342,
+      "margin_paise": 72355,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC029",
+      "name": "Wicket Break Combo",
+      "channel": "direct",
+      "qty": 9,
+      "gross_paise": 206100,
+      "fees_paise": 2061,
+      "net_paise": 204039,
+      "cost_paise": 143271,
+      "margin_paise": 60768,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC029",
+      "name": "Wicket Break Combo",
+      "channel": "zomato",
+      "qty": 7,
+      "gross_paise": 189612,
+      "fees_paise": 56884,
+      "net_paise": 132728,
+      "cost_paise": 111433,
+      "margin_paise": 21295,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC028",
+      "name": "Power Play Combo",
+      "channel": "direct",
+      "qty": 10,
+      "gross_paise": 189000,
+      "fees_paise": 1890,
+      "net_paise": 187110,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 10
+    },
+    {
+      "menu_code": "CC023",
+      "name": "Chicken Spring Roll",
+      "channel": "swiggy",
+      "qty": 14,
+      "gross_paise": 175140,
+      "fees_paise": 52542,
+      "net_paise": 122598,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 14
+    },
+    {
+      "menu_code": "CC011",
+      "name": "Veg Burger",
+      "channel": "zomato",
+      "qty": 17,
+      "gross_paise": 174084,
+      "fees_paise": 52226,
+      "net_paise": 121858,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 17
+    },
+    {
+      "menu_code": "CC018",
+      "name": "Chicken Peri Peri Momos",
+      "channel": "swiggy",
+      "qty": 10,
+      "gross_paise": 158460,
+      "fees_paise": 47538,
+      "net_paise": 110922,
+      "cost_paise": 78860,
+      "margin_paise": 32062,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC010",
+      "name": "Loaded Fries",
+      "channel": "zomato",
+      "qty": 12,
+      "gross_paise": 155652,
+      "fees_paise": 46696,
+      "net_paise": 108956,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 12
+    },
+    {
+      "menu_code": "CC004",
+      "name": "Chicken Strips",
+      "channel": "direct",
+      "qty": 11,
+      "gross_paise": 152900,
+      "fees_paise": 1529,
+      "net_paise": 151371,
+      "cost_paise": 115148,
+      "margin_paise": 36223,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC015",
+      "name": "Corn and Cheese Momos",
+      "channel": "zomato",
+      "qty": 11,
+      "gross_paise": 152796,
+      "fees_paise": 45839,
+      "net_paise": 106957,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 11
+    },
+    {
+      "menu_code": "CC002",
+      "name": "Chicken Peri Peri Popcorn",
+      "channel": "swiggy",
+      "qty": 11,
+      "gross_paise": 152796,
+      "fees_paise": 45839,
+      "net_paise": 106957,
+      "cost_paise": 93027,
+      "margin_paise": 13930,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC027",
+      "name": "Match Starter Combo",
+      "channel": "swiggy",
+      "qty": 8,
+      "gross_paise": 152640,
+      "fees_paise": 45792,
+      "net_paise": 106848,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 8
+    },
+    {
+      "menu_code": "CC005",
+      "name": "Chicken Peri Peri Strips",
+      "channel": "swiggy",
+      "qty": 8,
+      "gross_paise": 141252,
+      "fees_paise": 42375,
+      "net_paise": 98877,
+      "cost_paise": 83744,
+      "margin_paise": 15133,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC012",
+      "name": "Chicken Burger",
+      "channel": "zomato",
+      "qty": 10,
+      "gross_paise": 138516,
+      "fees_paise": 41555,
+      "net_paise": 96961,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 10
+    },
+    {
+      "menu_code": "CC018",
+      "name": "Chicken Peri Peri Momos",
+      "channel": "direct",
+      "qty": 9,
+      "gross_paise": 125100,
+      "fees_paise": 1251,
+      "net_paise": 123849,
+      "cost_paise": 70974,
+      "margin_paise": 52875,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC008",
+      "name": "French Fries",
+      "channel": "swiggy",
+      "qty": 12,
+      "gross_paise": 122820,
+      "fees_paise": 36847,
+      "net_paise": 85973,
+      "cost_paise": 48228,
+      "margin_paise": 37745,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC005",
+      "name": "Chicken Peri Peri Strips",
+      "channel": "zomato",
+      "qty": 7,
+      "gross_paise": 121584,
+      "fees_paise": 36475,
+      "net_paise": 85109,
+      "cost_paise": 73276,
+      "margin_paise": 11833,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC024",
+      "name": "Veg Sandwich",
+      "channel": "swiggy",
+      "qty": 18,
+      "gross_paise": 117480,
+      "fees_paise": 35244,
+      "net_paise": 82236,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 18
+    },
+    {
+      "menu_code": "CC007",
+      "name": "Chicken Wings",
+      "channel": "zomato",
+      "qty": 7,
+      "gross_paise": 116220,
+      "fees_paise": 34866,
+      "net_paise": 81354,
+      "cost_paise": 74718,
+      "margin_paise": 6636,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC018",
+      "name": "Chicken Peri Peri Momos",
+      "channel": "zomato",
+      "qty": 7,
+      "gross_paise": 115092,
+      "fees_paise": 34527,
+      "net_paise": 80565,
+      "cost_paise": 55202,
+      "margin_paise": 25363,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC003",
+      "name": "Chicken Nuggets",
+      "channel": "swiggy",
+      "qty": 8,
+      "gross_paise": 114552,
+      "fees_paise": 34366,
+      "net_paise": 80186,
+      "cost_paise": 66544,
+      "margin_paise": 13642,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC026",
+      "name": "Ghee Bread Toast",
+      "channel": "swiggy",
+      "qty": 16,
+      "gross_paise": 110160,
+      "fees_paise": 33048,
+      "net_paise": 77112,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 16
+    },
+    {
+      "menu_code": "CC001",
+      "name": "Chicken Popcorn",
+      "channel": "direct",
+      "qty": 10,
+      "gross_paise": 109000,
+      "fees_paise": 1090,
+      "net_paise": 107910,
+      "cost_paise": 84570,
+      "margin_paise": 23340,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC017",
+      "name": "Chicken Momos",
+      "channel": "direct",
+      "qty": 9,
+      "gross_paise": 107100,
+      "fees_paise": 1071,
+      "net_paise": 106029,
+      "cost_paise": 70974,
+      "margin_paise": 35055,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC025",
+      "name": "Veg Cheese Sandwich",
+      "channel": "zomato",
+      "qty": 13,
+      "gross_paise": 104448,
+      "fees_paise": 31334,
+      "net_paise": 73114,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 13
+    },
+    {
+      "menu_code": "CC013",
+      "name": "Crispy Chicken Burger",
+      "channel": "direct",
+      "qty": 7,
+      "gross_paise": 97300,
+      "fees_paise": 973,
+      "net_paise": 96327,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 7
+    },
+    {
+      "menu_code": "CC006",
+      "name": "Chicken Cheese Ball",
+      "channel": "swiggy",
+      "qty": 6,
+      "gross_paise": 96744,
+      "fees_paise": 29024,
+      "net_paise": 67720,
+      "cost_paise": 43734,
+      "margin_paise": 23986,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC002",
+      "name": "Chicken Peri Peri Popcorn",
+      "channel": "direct",
+      "qty": 8,
+      "gross_paise": 95200,
+      "fees_paise": 952,
+      "net_paise": 94248,
+      "cost_paise": 67656,
+      "margin_paise": 26592,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC012",
+      "name": "Chicken Burger",
+      "channel": "swiggy",
+      "qty": 6,
+      "gross_paise": 85680,
+      "fees_paise": 25704,
+      "net_paise": 59976,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 6
+    },
+    {
+      "menu_code": "CC006",
+      "name": "Chicken Cheese Ball",
+      "channel": "direct",
+      "qty": 6,
+      "gross_paise": 83400,
+      "fees_paise": 834,
+      "net_paise": 82566,
+      "cost_paise": 43734,
+      "margin_paise": 38832,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC014",
+      "name": "Veg Momos",
+      "channel": "swiggy",
+      "qty": 8,
+      "gross_paise": 82236,
+      "fees_paise": 24671,
+      "net_paise": 57565,
+      "cost_paise": 59776,
+      "margin_paise": -2211,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC026",
+      "name": "Ghee Bread Toast",
+      "channel": "zomato",
+      "qty": 12,
+      "gross_paise": 82080,
+      "fees_paise": 24624,
+      "net_paise": 57456,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 12
+    },
+    {
+      "menu_code": "CC003",
+      "name": "Chicken Nuggets",
+      "channel": "direct",
+      "qty": 6,
+      "gross_paise": 77400,
+      "fees_paise": 774,
+      "net_paise": 76626,
+      "cost_paise": 49908,
+      "margin_paise": 26718,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC003",
+      "name": "Chicken Nuggets",
+      "channel": "zomato",
+      "qty": 5,
+      "gross_paise": 75852,
+      "fees_paise": 22756,
+      "net_paise": 53096,
+      "cost_paise": 41590,
+      "margin_paise": 11506,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC015",
+      "name": "Corn and Cheese Momos",
+      "channel": "swiggy",
+      "qty": 5,
+      "gross_paise": 68544,
+      "fees_paise": 20564,
+      "net_paise": 47980,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 5
+    },
+    {
+      "menu_code": "CC010",
+      "name": "Loaded Fries",
+      "channel": "direct",
+      "qty": 6,
+      "gross_paise": 65400,
+      "fees_paise": 654,
+      "net_paise": 64746,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 6
+    },
+    {
+      "menu_code": "CC014",
+      "name": "Veg Momos",
+      "channel": "zomato",
+      "qty": 6,
+      "gross_paise": 64080,
+      "fees_paise": 19224,
+      "net_paise": 44856,
+      "cost_paise": 44832,
+      "margin_paise": 24,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC027",
+      "name": "Match Starter Combo",
+      "channel": "direct",
+      "qty": 4,
+      "gross_paise": 63600,
+      "fees_paise": 636,
+      "net_paise": 62964,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 4
+    },
+    {
+      "menu_code": "CC023",
+      "name": "Chicken Spring Roll",
+      "channel": "zomato",
+      "qty": 5,
+      "gross_paise": 60480,
+      "fees_paise": 18144,
+      "net_paise": 42336,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 5
+    },
+    {
+      "menu_code": "CC007",
+      "name": "Chicken Wings",
+      "channel": "direct",
+      "qty": 4,
+      "gross_paise": 59600,
+      "fees_paise": 596,
+      "net_paise": 59004,
+      "cost_paise": 42696,
+      "margin_paise": 16308,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC015",
+      "name": "Corn and Cheese Momos",
+      "channel": "direct",
+      "qty": 5,
+      "gross_paise": 59500,
+      "fees_paise": 595,
+      "net_paise": 58905,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 5
+    },
+    {
+      "menu_code": "CC022",
+      "name": "Veg Spring Roll",
+      "channel": "zomato",
+      "qty": 5,
+      "gross_paise": 57000,
+      "fees_paise": 17100,
+      "net_paise": 39900,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 5
+    },
+    {
+      "menu_code": "CC021",
+      "name": "Chicken Samosa",
+      "channel": "swiggy",
+      "qty": 7,
+      "gross_paise": 54648,
+      "fees_paise": 16395,
+      "net_paise": 38253,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 7
+    },
+    {
+      "menu_code": "CC011",
+      "name": "Veg Burger",
+      "channel": "swiggy",
+      "qty": 5,
+      "gross_paise": 52332,
+      "fees_paise": 15700,
+      "net_paise": 36632,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 5
+    },
+    {
+      "menu_code": "CC019",
+      "name": "Chicken Tikka Momos",
+      "channel": "zomato",
+      "qty": 3,
+      "gross_paise": 50040,
+      "fees_paise": 15012,
+      "net_paise": 35028,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 3
+    },
+    {
+      "menu_code": "CC012",
+      "name": "Chicken Burger",
+      "channel": "direct",
+      "qty": 4,
+      "gross_paise": 47600,
+      "fees_paise": 476,
+      "net_paise": 47124,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 4
+    },
+    {
+      "menu_code": "CC025",
+      "name": "Veg Cheese Sandwich",
+      "channel": "swiggy",
+      "qty": 6,
+      "gross_paise": 45696,
+      "fees_paise": 13709,
+      "net_paise": 31987,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 6
+    },
+    {
+      "menu_code": "CC024",
+      "name": "Veg Sandwich",
+      "channel": "zomato",
+      "qty": 7,
+      "gross_paise": 44880,
+      "fees_paise": 13464,
+      "net_paise": 31416,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 7
+    },
+    {
+      "menu_code": "CC005",
+      "name": "Chicken Peri Peri Strips",
+      "channel": "direct",
+      "qty": 3,
+      "gross_paise": 44700,
+      "fees_paise": 447,
+      "net_paise": 44253,
+      "cost_paise": 31404,
+      "margin_paise": 12849,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC026",
+      "name": "Ghee Bread Toast",
+      "channel": "direct",
+      "qty": 7,
+      "gross_paise": 42000,
+      "fees_paise": 420,
+      "net_paise": 41580,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 7
+    },
+    {
+      "menu_code": "CC009",
+      "name": "Peri Peri Fries",
+      "channel": "direct",
+      "qty": 4,
+      "gross_paise": 39600,
+      "fees_paise": 396,
+      "net_paise": 39204,
+      "cost_paise": 16076,
+      "margin_paise": 23128,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC016",
+      "name": "Paneer Tikka Momos",
+      "channel": "direct",
+      "qty": 3,
+      "gross_paise": 38700,
+      "fees_paise": 387,
+      "net_paise": 38313,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 3
+    },
+    {
+      "menu_code": "CC024",
+      "name": "Veg Sandwich",
+      "channel": "direct",
+      "qty": 7,
+      "gross_paise": 38500,
+      "fees_paise": 385,
+      "net_paise": 38115,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 7
+    },
+    {
+      "menu_code": "CC020",
+      "name": "Onion Samosa",
+      "channel": "swiggy",
+      "qty": 7,
+      "gross_paise": 37800,
+      "fees_paise": 11340,
+      "net_paise": 26460,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 7
+    },
+    {
+      "menu_code": "CC021",
+      "name": "Chicken Samosa",
+      "channel": "zomato",
+      "qty": 4,
+      "gross_paise": 32292,
+      "fees_paise": 9688,
+      "net_paise": 22604,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 4
+    },
+    {
+      "menu_code": "CC006",
+      "name": "Chicken Cheese Ball",
+      "channel": "zomato",
+      "qty": 2,
+      "gross_paise": 31692,
+      "fees_paise": 9508,
+      "net_paise": 22184,
+      "cost_paise": 14578,
+      "margin_paise": 7606,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC023",
+      "name": "Chicken Spring Roll",
+      "channel": "direct",
+      "qty": 3,
+      "gross_paise": 31500,
+      "fees_paise": 315,
+      "net_paise": 31185,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 3
+    },
+    {
+      "menu_code": "CC014",
+      "name": "Veg Momos",
+      "channel": "direct",
+      "qty": 3,
+      "gross_paise": 26700,
+      "fees_paise": 267,
+      "net_paise": 26433,
+      "cost_paise": 22416,
+      "margin_paise": 4017,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC020",
+      "name": "Onion Samosa",
+      "channel": "zomato",
+      "qty": 5,
+      "gross_paise": 25920,
+      "fees_paise": 7776,
+      "net_paise": 18144,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 5
+    },
+    {
+      "menu_code": "CC008",
+      "name": "French Fries",
+      "channel": "zomato",
+      "qty": 2,
+      "gross_paise": 20292,
+      "fees_paise": 6088,
+      "net_paise": 14204,
+      "cost_paise": 8038,
+      "margin_paise": 6166,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC027",
+      "name": "Match Starter Combo",
+      "channel": "zomato",
+      "qty": 1,
+      "gross_paise": 19080,
+      "fees_paise": 5724,
+      "net_paise": 13356,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 1
+    },
+    {
+      "menu_code": "CC011",
+      "name": "Veg Burger",
+      "channel": "direct",
+      "qty": 2,
+      "gross_paise": 17800,
+      "fees_paise": 178,
+      "net_paise": 17622,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 2
+    },
+    {
+      "menu_code": "CC019",
+      "name": "Chicken Tikka Momos",
+      "channel": "direct",
+      "qty": 1,
+      "gross_paise": 13900,
+      "fees_paise": 139,
+      "net_paise": 13761,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 1
+    },
+    {
+      "menu_code": "CC020",
+      "name": "Onion Samosa",
+      "channel": "direct",
+      "qty": 3,
+      "gross_paise": 13500,
+      "fees_paise": 135,
+      "net_paise": 13365,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 3
+    },
+    {
+      "menu_code": "CC022",
+      "name": "Veg Spring Roll",
+      "channel": "direct",
+      "qty": 1,
+      "gross_paise": 9500,
+      "fees_paise": 95,
+      "net_paise": 9405,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 1
+    },
+    {
+      "menu_code": "CC008",
+      "name": "French Fries",
+      "channel": "direct",
+      "qty": 1,
+      "gross_paise": 8900,
+      "fees_paise": 89,
+      "net_paise": 8811,
+      "cost_paise": 4019,
+      "margin_paise": 4792,
+      "uncosted_qty": 0
+    },
+    {
+      "menu_code": "CC021",
+      "name": "Chicken Samosa",
+      "channel": "direct",
+      "qty": 1,
+      "gross_paise": 6900,
+      "fees_paise": 69,
+      "net_paise": 6831,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 1
+    },
+    {
+      "menu_code": "CC025",
+      "name": "Veg Cheese Sandwich",
+      "channel": "direct",
+      "qty": 1,
+      "gross_paise": 6800,
+      "fees_paise": 68,
+      "net_paise": 6732,
+      "cost_paise": null,
+      "margin_paise": null,
+      "uncosted_qty": 1
+    }
+  ],
+  "heat": [
+    {
+      "weekday": 1,
+      "hour": 12,
+      "channel": "direct",
+      "orders": 2,
+      "gross_paise": 36700
+    },
+    {
+      "weekday": 1,
+      "hour": 12,
+      "channel": "swiggy",
+      "orders": 3,
+      "gross_paise": 84012
+    },
+    {
+      "weekday": 1,
+      "hour": 13,
+      "channel": "direct",
+      "orders": 1,
+      "gross_paise": 27800
+    },
+    {
+      "weekday": 1,
+      "hour": 13,
+      "channel": "swiggy",
+      "orders": 4,
+      "gross_paise": 144276
+    },
+    {
+      "weekday": 1,
+      "hour": 13,
+      "channel": "zomato",
+      "orders": 2,
+      "gross_paise": 57120
+    },
+    {
+      "weekday": 1,
+      "hour": 14,
+      "channel": "swiggy",
+      "orders": 3,
+      "gross_paise": 61116
+    },
+    {
+      "weekday": 1,
+      "hour": 14,
+      "channel": "zomato",
+      "orders": 3,
+      "gross_paise": 199212
+    },
+    {
+      "weekday": 1,
+      "hour": 15,
+      "channel": "swiggy",
+      "orders": 1,
+      "gross_paise": 35760
+    },
+    {
+      "weekday": 1,
+      "hour": 16,
+      "channel": "swiggy",
+      "orders": 1,
+      "gross_paise": 30960
+    },
+    {
+      "weekday": 1,
+      "hour": 16,
+      "channel": "zomato",
+      "orders": 1,
+      "gross_paise": 23280
+    },
+    {
+      "weekday": 1,
+      "hour": 18,
+      "channel": "direct",
+      "orders": 2,
+      "gross_paise": 74700
+    },
+    {
+      "weekday": 1,
+      "hour": 18,
+      "channel": "swiggy",
+      "orders": 1,
+      "gross_paise": 16680
+    },
+    {
+      "weekday": 1,
+      "hour": 19,
+      "channel": "direct",
+      "orders": 3,
+      "gross_paise": 98500
+    },
+    {
+      "weekday": 1,
+      "hour": 19,
+      "channel": "swiggy",
+      "orders": 2,
+      "gross_paise": 50676
+    },
+    {
+      "weekday": 1,
+      "hour": 19,
+      "channel": "zomato",
+      "orders": 5,
+      "gross_paise": 81732
+    },
+    {
+      "weekday": 1,
+      "hour": 20,
+      "channel": "direct",
+      "orders": 1,
+      "gross_paise": 13900
+    },
+    {
+      "weekday": 1,
+      "hour": 20,
+      "channel": "swiggy",
+      "orders": 1,
+      "gross_paise": 50160
+    },
+    {
+      "weekday": 1,
+      "hour": 20,
+      "channel": "zomato",
+      "orders": 5,
+      "gross_paise": 146520
+    },
+    {
+      "weekday": 1,
+      "hour": 21,
+      "channel": "swiggy",
+      "orders": 5,
+      "gross_paise": 110796
+    },
+    {
+      "weekday": 1,
+      "hour": 21,
+      "channel": "zomato",
+      "orders": 1,
+      "gross_paise": 16680
+    },
+    {
+      "weekday": 2,
+      "hour": 12,
+      "channel": "swiggy",
+      "orders": 2,
+      "gross_paise": 32160
+    },
+    {
+      "weekday": 2,
+      "hour": 12,
+      "channel": "zomato",
+      "orders": 2,
+      "gross_paise": 36612
+    },
+    {
+      "weekday": 2,
+      "hour": 13,
+      "channel": "direct",
+      "orders": 3,
+      "gross_paise": 95500
+    },
+    {
+      "weekday": 2,
+      "hour": 13,
+      "channel": "swiggy",
+      "orders": 2,
+      "gross_paise": 42720
+    },
+    {
+      "weekday": 2,
+      "hour": 13,
+      "channel": "zomato",
+      "orders": 4,
+      "gross_paise": 63012
+    },
+    {
+      "weekday": 2,
+      "hour": 14,
+      "channel": "direct",
+      "orders": 1,
+      "gross_paise": 11000
+    },
+    {
+      "weekday": 2,
+      "hour": 14,
+      "channel": "swiggy",
+      "orders": 3,
+      "gross_paise": 117756
+    },
+    {
+      "weekday": 2,
+      "hour": 14,
+      "channel": "zomato",
+      "orders": 2,
+      "gross_paise": 34452
+    },
+    {
+      "weekday": 2,
+      "hour": 15,
+      "channel": "swiggy",
+      "orders": 2,
+      "gross_paise": 60720
+    },
+    {
+      "weekday": 2,
+      "hour": 17,
+      "channel": "zomato",
+      "orders": 3,
+      "gross_paise": 59172
+    },
+    {
+      "weekday": 2,
+      "hour": 18,
+      "channel": "direct",
+      "orders": 1,
+      "gross_paise": 13900
+    },
+    {
+      "weekday": 2,
+      "hour": 18,
+      "channel": "swiggy",
+      "orders": 1,
+      "gross_paise": 16680
+    },
+    {
+      "weekday": 2,
+      "hour": 18,
+      "channel": "zomato",
+      "orders": 3,
+      "gross_paise": 85560
+    },
+    {
+      "weekday": 2,
+      "hour": 19,
+      "channel": "direct",
+      "orders": 2,
+      "gross_paise": 27800
+    },
+    {
+      "weekday": 2,
+      "hour": 19,
+      "channel": "swiggy",
+      "orders": 2,
+      "gross_paise": 76236
+    },
+    {
+      "weekday": 2,
+      "hour": 19,
+      "channel": "zomato",
+      "orders": 2,
+      "gross_paise": 76200
+    },
+    {
+      "weekday": 2,
+      "hour": 20,
+      "channel": "direct",
+      "orders": 2,
+      "gross_paise": 35700
+    },
+    {
+      "weekday": 2,
+      "hour": 20,
+      "channel": "swiggy",
+      "orders": 3,
+      "gross_paise": 84252
+    },
+    {
+      "weekday": 2,
+      "hour": 20,
+      "channel": "zomato",
+      "orders": 4,
+      "gross_paise": 97596
+    },
+    {
+      "weekday": 2,
+      "hour": 21,
+      "channel": "swiggy",
+      "orders": 3,
+      "gross_paise": 73968
+    },
+    {
+      "weekday": 2,
+      "hour": 21,
+      "channel": "zomato",
+      "orders": 2,
+      "gross_paise": 77400
+    },
+    {
+      "weekday": 3,
+      "hour": 12,
+      "channel": "swiggy",
+      "orders": 4,
+      "gross_paise": 114120
+    },
+    {
+      "weekday": 3,
+      "hour": 12,
+      "channel": "zomato",
+      "orders": 4,
+      "gross_paise": 109452
+    },
+    {
+      "weekday": 3,
+      "hour": 13,
+      "channel": "direct",
+      "orders": 3,
+      "gross_paise": 147700
+    },
+    {
+      "weekday": 3,
+      "hour": 13,
+      "channel": "swiggy",
+      "orders": 4,
+      "gross_paise": 142092
+    },
+    {
+      "weekday": 3,
+      "hour": 13,
+      "channel": "zomato",
+      "orders": 5,
+      "gross_paise": 117852
+    },
+    {
+      "weekday": 3,
+      "hour": 14,
+      "channel": "swiggy",
+      "orders": 4,
+      "gross_paise": 81000
+    },
+    {
+      "weekday": 3,
+      "hour": 14,
+      "channel": "zomato",
+      "orders": 1,
+      "gross_paise": 16320
+    },
+    {
+      "weekday": 3,
+      "hour": 16,
+      "channel": "zomato",
+      "orders": 1,
+      "gross_paise": 45240
+    },
+    {
+      "weekday": 3,
+      "hour": 17,
+      "channel": "zomato",
+      "orders": 1,
+      "gross_paise": 14280
+    },
+    {
+      "weekday": 3,
+      "hour": 18,
+      "channel": "direct",
+      "orders": 1,
+      "gross_paise": 6000
+    },
+    {
+      "weekday": 3,
+      "hour": 18,
+      "channel": "swiggy",
+      "orders": 1,
+      "gross_paise": 38160
+    },
+    {
+      "weekday": 3,
+      "hour": 19,
+      "channel": "direct",
+      "orders": 2,
+      "gross_paise": 38200
+    },
+    {
+      "weekday": 3,
+      "hour": 19,
+      "channel": "swiggy",
+      "orders": 5,
+      "gross_paise": 97560
+    },
+    {
+      "weekday": 3,
+      "hour": 19,
+      "channel": "zomato",
+      "orders": 4,
+      "gross_paise": 105012
+    },
+    {
+      "weekday": 3,
+      "hour": 20,
+      "channel": "direct",
+      "orders": 2,
+      "gross_paise": 38700
+    },
+    {
+      "weekday": 3,
+      "hour": 20,
+      "channel": "swiggy",
+      "orders": 4,
+      "gross_paise": 178920
+    },
+    {
+      "weekday": 3,
+      "hour": 20,
+      "channel": "zomato",
+      "orders": 3,
+      "gross_paise": 70632
+    },
+    {
+      "weekday": 3,
+      "hour": 21,
+      "channel": "direct",
+      "orders": 1,
+      "gross_paise": 29800
+    },
+    {
+      "weekday": 3,
+      "hour": 21,
+      "channel": "swiggy",
+      "orders": 1,
+      "gross_paise": 35880
+    },
+    {
+      "weekday": 4,
+      "hour": 12,
+      "channel": "direct",
+      "orders": 1,
+      "gross_paise": 10900
+    },
+    {
+      "weekday": 4,
+      "hour": 12,
+      "channel": "swiggy",
+      "orders": 1,
+      "gross_paise": 15012
+    },
+    {
+      "weekday": 4,
+      "hour": 13,
+      "channel": "direct",
+      "orders": 2,
+      "gross_paise": 99500
+    },
+    {
+      "weekday": 4,
+      "hour": 13,
+      "channel": "zomato",
+      "orders": 3,
+      "gross_paise": 123600
+    },
+    {
+      "weekday": 4,
+      "hour": 14,
+      "channel": "direct",
+      "orders": 1,
+      "gross_paise": 85600
+    },
+    {
+      "weekday": 4,
+      "hour": 14,
+      "channel": "swiggy",
+      "orders": 5,
+      "gross_paise": 153240
+    },
+    {
+      "weekday": 4,
+      "hour": 14,
+      "channel": "zomato",
+      "orders": 2,
+      "gross_paise": 61236
+    },
+    {
+      "weekday": 4,
+      "hour": 15,
+      "channel": "swiggy",
+      "orders": 1,
+      "gross_paise": 50040
+    },
+    {
+      "weekday": 4,
+      "hour": 15,
+      "channel": "zomato",
+      "orders": 1,
+      "gross_paise": 7452
+    },
+    {
+      "weekday": 4,
+      "hour": 17,
+      "channel": "direct",
+      "orders": 1,
+      "gross_paise": 52600
+    },
+    {
+      "weekday": 4,
+      "hour": 17,
+      "channel": "swiggy",
+      "orders": 1,
+      "gross_paise": 30024
+    },
+    {
+      "weekday": 4,
+      "hour": 17,
+      "channel": "zomato",
+      "orders": 1,
+      "gross_paise": 35760
+    },
+    {
+      "weekday": 4,
+      "hour": 18,
+      "channel": "direct",
+      "orders": 1,
+      "gross_paise": 13900
+    },
+    {
+      "weekday": 4,
+      "hour": 18,
+      "channel": "swiggy",
+      "orders": 2,
+      "gross_paise": 50448
+    },
+    {
+      "weekday": 4,
+      "hour": 18,
+      "channel": "zomato",
+      "orders": 2,
+      "gross_paise": 18972
+    },
+    {
+      "weekday": 4,
+      "hour": 19,
+      "channel": "swiggy",
+      "orders": 3,
+      "gross_paise": 83400
+    },
+    {
+      "weekday": 4,
+      "hour": 19,
+      "channel": "zomato",
+      "orders": 2,
+      "gross_paise": 28092
+    },
+    {
+      "weekday": 4,
+      "hour": 20,
+      "channel": "direct",
+      "orders": 3,
+      "gross_paise": 61100
+    },
+    {
+      "weekday": 4,
+      "hour": 20,
+      "channel": "swiggy",
+      "orders": 4,
+      "gross_paise": 73932
+    },
+    {
+      "weekday": 4,
+      "hour": 20,
+      "channel": "zomato",
+      "orders": 7,
+      "gross_paise": 151620
+    },
+    {
+      "weekday": 4,
+      "hour": 21,
+      "channel": "direct",
+      "orders": 1,
+      "gross_paise": 10900
+    },
+    {
+      "weekday": 4,
+      "hour": 21,
+      "channel": "swiggy",
+      "orders": 3,
+      "gross_paise": 106200
+    },
+    {
+      "weekday": 4,
+      "hour": 21,
+      "channel": "zomato",
+      "orders": 2,
+      "gross_paise": 87072
+    },
+    {
+      "weekday": 5,
+      "hour": 12,
+      "channel": "direct",
+      "orders": 2,
+      "gross_paise": 51600
+    },
+    {
+      "weekday": 5,
+      "hour": 12,
+      "channel": "swiggy",
+      "orders": 3,
+      "gross_paise": 88800
+    },
+    {
+      "weekday": 5,
+      "hour": 12,
+      "channel": "zomato",
+      "orders": 4,
+      "gross_paise": 107460
+    },
+    {
+      "weekday": 5,
+      "hour": 13,
+      "channel": "direct",
+      "orders": 2,
+      "gross_paise": 107300
+    },
+    {
+      "weekday": 5,
+      "hour": 13,
+      "channel": "swiggy",
+      "orders": 7,
+      "gross_paise": 186420
+    },
+    {
+      "weekday": 5,
+      "hour": 13,
+      "channel": "zomato",
+      "orders": 4,
+      "gross_paise": 66240
+    },
+    {
+      "weekday": 5,
+      "hour": 14,
+      "channel": "direct",
+      "orders": 1,
+      "gross_paise": 37800
+    },
+    {
+      "weekday": 5,
+      "hour": 14,
+      "channel": "swiggy",
+      "orders": 3,
+      "gross_paise": 126480
+    },
+    {
+      "weekday": 5,
+      "hour": 14,
+      "channel": "zomato",
+      "orders": 1,
+      "gross_paise": 14280
+    },
+    {
+      "weekday": 5,
+      "hour": 15,
+      "channel": "swiggy",
+      "orders": 1,
+      "gross_paise": 56808
+    },
+    {
+      "weekday": 5,
+      "hour": 17,
+      "channel": "swiggy",
+      "orders": 2,
+      "gross_paise": 27132
+    },
+    {
+      "weekday": 5,
+      "hour": 17,
+      "channel": "zomato",
+      "orders": 1,
+      "gross_paise": 25704
+    },
+    {
+      "weekday": 5,
+      "hour": 18,
+      "channel": "swiggy",
+      "orders": 3,
+      "gross_paise": 72360
+    },
+    {
+      "weekday": 5,
+      "hour": 18,
+      "channel": "zomato",
+      "orders": 4,
+      "gross_paise": 57132
+    },
+    {
+      "weekday": 5,
+      "hour": 19,
+      "channel": "direct",
+      "orders": 3,
+      "gross_paise": 87500
+    },
+    {
+      "weekday": 5,
+      "hour": 19,
+      "channel": "swiggy",
+      "orders": 5,
+      "gross_paise": 128640
+    },
+    {
+      "weekday": 5,
+      "hour": 19,
+      "channel": "zomato",
+      "orders": 8,
+      "gross_paise": 277836
+    },
+    {
+      "weekday": 5,
+      "hour": 20,
+      "channel": "direct",
+      "orders": 3,
+      "gross_paise": 76100
+    },
+    {
+      "weekday": 5,
+      "hour": 20,
+      "channel": "swiggy",
+      "orders": 2,
+      "gross_paise": 89100
+    },
+    {
+      "weekday": 5,
+      "hour": 20,
+      "channel": "zomato",
+      "orders": 5,
+      "gross_paise": 94200
+    },
+    {
+      "weekday": 5,
+      "hour": 21,
+      "channel": "direct",
+      "orders": 3,
+      "gross_paise": 72400
+    },
+    {
+      "weekday": 5,
+      "hour": 21,
+      "channel": "swiggy",
+      "orders": 7,
+      "gross_paise": 168672
+    },
+    {
+      "weekday": 5,
+      "hour": 21,
+      "channel": "zomato",
+      "orders": 5,
+      "gross_paise": 100824
+    },
+    {
+      "weekday": 6,
+      "hour": 12,
+      "channel": "direct",
+      "orders": 3,
+      "gross_paise": 46200
+    },
+    {
+      "weekday": 6,
+      "hour": 12,
+      "channel": "swiggy",
+      "orders": 4,
+      "gross_paise": 194988
+    },
+    {
+      "weekday": 6,
+      "hour": 12,
+      "channel": "zomato",
+      "orders": 2,
+      "gross_paise": 28560
+    },
+    {
+      "weekday": 6,
+      "hour": 13,
+      "channel": "direct",
+      "orders": 2,
+      "gross_paise": 131400
+    },
+    {
+      "weekday": 6,
+      "hour": 13,
+      "channel": "swiggy",
+      "orders": 10,
+      "gross_paise": 277752
+    },
+    {
+      "weekday": 6,
+      "hour": 13,
+      "channel": "zomato",
+      "orders": 7,
+      "gross_paise": 241752
+    },
+    {
+      "weekday": 6,
+      "hour": 14,
+      "channel": "direct",
+      "orders": 1,
+      "gross_paise": 59800
+    },
+    {
+      "weekday": 6,
+      "hour": 14,
+      "channel": "swiggy",
+      "orders": 5,
+      "gross_paise": 183372
+    },
+    {
+      "weekday": 6,
+      "hour": 14,
+      "channel": "zomato",
+      "orders": 3,
+      "gross_paise": 89292
+    },
+    {
+      "weekday": 6,
+      "hour": 15,
+      "channel": "swiggy",
+      "orders": 2,
+      "gross_paise": 73320
+    },
+    {
+      "weekday": 6,
+      "hour": 16,
+      "channel": "direct",
+      "orders": 1,
+      "gross_paise": 10500
+    },
+    {
+      "weekday": 6,
+      "hour": 16,
+      "channel": "swiggy",
+      "orders": 1,
+      "gross_paise": 16680
+    },
+    {
+      "weekday": 6,
+      "hour": 17,
+      "channel": "swiggy",
+      "orders": 1,
+      "gross_paise": 14280
+    },
+    {
+      "weekday": 6,
+      "hour": 17,
+      "channel": "zomato",
+      "orders": 2,
+      "gross_paise": 170760
+    },
+    {
+      "weekday": 6,
+      "hour": 18,
+      "channel": "direct",
+      "orders": 2,
+      "gross_paise": 46600
+    },
+    {
+      "weekday": 6,
+      "hour": 18,
+      "channel": "swiggy",
+      "orders": 11,
+      "gross_paise": 396180
+    },
+    {
+      "weekday": 6,
+      "hour": 18,
+      "channel": "zomato",
+      "orders": 4,
+      "gross_paise": 149040
+    },
+    {
+      "weekday": 6,
+      "hour": 19,
+      "channel": "direct",
+      "orders": 6,
+      "gross_paise": 180200
+    },
+    {
+      "weekday": 6,
+      "hour": 19,
+      "channel": "swiggy",
+      "orders": 9,
+      "gross_paise": 179232
+    },
+    {
+      "weekday": 6,
+      "hour": 19,
+      "channel": "zomato",
+      "orders": 6,
+      "gross_paise": 79680
+    },
+    {
+      "weekday": 6,
+      "hour": 20,
+      "channel": "swiggy",
+      "orders": 7,
+      "gross_paise": 208368
+    },
+    {
+      "weekday": 6,
+      "hour": 20,
+      "channel": "zomato",
+      "orders": 5,
+      "gross_paise": 108024
+    },
+    {
+      "weekday": 6,
+      "hour": 21,
+      "channel": "swiggy",
+      "orders": 5,
+      "gross_paise": 186960
+    },
+    {
+      "weekday": 6,
+      "hour": 21,
+      "channel": "zomato",
+      "orders": 4,
+      "gross_paise": 95892
+    },
+    {
+      "weekday": 7,
+      "hour": 12,
+      "channel": "direct",
+      "orders": 1,
+      "gross_paise": 22900
+    },
+    {
+      "weekday": 7,
+      "hour": 12,
+      "channel": "swiggy",
+      "orders": 8,
+      "gross_paise": 250920
+    },
+    {
+      "weekday": 7,
+      "hour": 12,
+      "channel": "zomato",
+      "orders": 3,
+      "gross_paise": 204720
+    },
+    {
+      "weekday": 7,
+      "hour": 13,
+      "channel": "direct",
+      "orders": 4,
+      "gross_paise": 80400
+    },
+    {
+      "weekday": 7,
+      "hour": 13,
+      "channel": "swiggy",
+      "orders": 5,
+      "gross_paise": 106824
+    },
+    {
+      "weekday": 7,
+      "hour": 13,
+      "channel": "zomato",
+      "orders": 2,
+      "gross_paise": 26292
+    },
+    {
+      "weekday": 7,
+      "hour": 14,
+      "channel": "direct",
+      "orders": 2,
+      "gross_paise": 38800
+    },
+    {
+      "weekday": 7,
+      "hour": 14,
+      "channel": "swiggy",
+      "orders": 7,
+      "gross_paise": 260424
+    },
+    {
+      "weekday": 7,
+      "hour": 15,
+      "channel": "swiggy",
+      "orders": 1,
+      "gross_paise": 16680
+    },
+    {
+      "weekday": 7,
+      "hour": 16,
+      "channel": "direct",
+      "orders": 1,
+      "gross_paise": 12900
+    },
+    {
+      "weekday": 7,
+      "hour": 16,
+      "channel": "zomato",
+      "orders": 1,
+      "gross_paise": 14280
+    },
+    {
+      "weekday": 7,
+      "hour": 17,
+      "channel": "zomato",
+      "orders": 3,
+      "gross_paise": 35280
+    },
+    {
+      "weekday": 7,
+      "hour": 18,
+      "channel": "direct",
+      "orders": 2,
+      "gross_paise": 41600
+    },
+    {
+      "weekday": 7,
+      "hour": 18,
+      "channel": "swiggy",
+      "orders": 4,
+      "gross_paise": 161400
+    },
+    {
+      "weekday": 7,
+      "hour": 18,
+      "channel": "zomato",
+      "orders": 1,
+      "gross_paise": 7200
+    },
+    {
+      "weekday": 7,
+      "hour": 19,
+      "channel": "direct",
+      "orders": 1,
+      "gross_paise": 11900
+    },
+    {
+      "weekday": 7,
+      "hour": 19,
+      "channel": "swiggy",
+      "orders": 4,
+      "gross_paise": 126168
+    },
+    {
+      "weekday": 7,
+      "hour": 19,
+      "channel": "zomato",
+      "orders": 11,
+      "gross_paise": 272544
+    },
+    {
+      "weekday": 7,
+      "hour": 20,
+      "channel": "direct",
+      "orders": 4,
+      "gross_paise": 71500
+    },
+    {
+      "weekday": 7,
+      "hour": 20,
+      "channel": "swiggy",
+      "orders": 11,
+      "gross_paise": 331356
+    },
+    {
+      "weekday": 7,
+      "hour": 20,
+      "channel": "zomato",
+      "orders": 5,
+      "gross_paise": 120372
+    },
+    {
+      "weekday": 7,
+      "hour": 21,
+      "channel": "direct",
+      "orders": 5,
+      "gross_paise": 78000
+    },
+    {
+      "weekday": 7,
+      "hour": 21,
+      "channel": "swiggy",
+      "orders": 1,
+      "gross_paise": 15012
+    },
+    {
+      "weekday": 7,
+      "hour": 21,
+      "channel": "zomato",
+      "orders": 3,
+      "gross_paise": 66120
+    }
+  ],
+  "settlements": [
+    {
+      "id": 5,
+      "channel": "swiggy",
+      "period_start": "2026-12-07",
+      "period_end": "2026-12-13",
+      "paid_on": "2026-12-17",
+      "reference": "DUMMY-SWIGGY-20261207",
+      "note": null,
+      "actual_paise": 865299,
+      "orders": 47,
+      "expected_paise": 865299,
+      "diff_paise": 0,
+      "flagged": false
+    },
+    {
+      "id": 6,
+      "channel": "zomato",
+      "period_start": "2026-12-07",
+      "period_end": "2026-12-13",
+      "paid_on": "2026-12-17",
+      "reference": "DUMMY-ZOMATO-20261207",
+      "note": "Refund adjustment credited",
+      "actual_paise": 822384,
+      "orders": 43,
+      "expected_paise": 805884,
+      "diff_paise": 16500,
+      "flagged": true
+    },
+    {
+      "id": 3,
+      "channel": "swiggy",
+      "period_start": "2026-11-30",
+      "period_end": "2026-12-06",
+      "paid_on": "2026-12-10",
+      "reference": "DUMMY-SWIGGY-20261130",
+      "note": "Statement shows an ads deduction we did not expect",
+      "actual_paise": 968821,
+      "orders": 49,
+      "expected_paise": 1010821,
+      "diff_paise": -42000,
+      "flagged": true
+    },
+    {
+      "id": 4,
+      "channel": "zomato",
+      "period_start": "2026-11-30",
+      "period_end": "2026-12-06",
+      "paid_on": "2026-12-10",
+      "reference": "DUMMY-ZOMATO-20261130",
+      "note": null,
+      "actual_paise": 863623,
+      "orders": 49,
+      "expected_paise": 866123,
+      "diff_paise": -2500,
+      "flagged": false
+    },
+    {
+      "id": 1,
+      "channel": "swiggy",
+      "period_start": "2026-11-23",
+      "period_end": "2026-11-29",
+      "paid_on": "2026-12-03",
+      "reference": "DUMMY-SWIGGY-20261123",
+      "note": null,
+      "actual_paise": 1117881,
+      "orders": 55,
+      "expected_paise": 1119081,
+      "diff_paise": -1200,
+      "flagged": false
+    },
+    {
+      "id": 2,
+      "channel": "zomato",
+      "period_start": "2026-11-23",
+      "period_end": "2026-11-29",
+      "paid_on": "2026-12-03",
+      "reference": "DUMMY-ZOMATO-20261123",
+      "note": null,
+      "actual_paise": 786878,
+      "orders": 42,
+      "expected_paise": 786078,
+      "diff_paise": 800,
+      "flagged": false
+    }
+  ],
+  "unsettled": [
+    {
+      "day": "2026-12-14",
+      "channel": "swiggy",
+      "orders": 7,
+      "expected_paise": 176450
+    },
+    {
+      "day": "2026-12-14",
+      "channel": "zomato",
+      "orders": 4,
+      "expected_paise": 66536
+    },
+    {
+      "day": "2026-12-15",
+      "channel": "swiggy",
+      "orders": 5,
+      "expected_paise": 124110
+    },
+    {
+      "day": "2026-12-15",
+      "channel": "zomato",
+      "orders": 5,
+      "expected_paise": 66528
+    },
+    {
+      "day": "2026-12-16",
+      "channel": "swiggy",
+      "orders": 7,
+      "expected_paise": 117776
+    },
+    {
+      "day": "2026-12-16",
+      "channel": "zomato",
+      "orders": 1,
+      "expected_paise": 18312
+    },
+    {
+      "day": "2026-12-17",
+      "channel": "swiggy",
+      "orders": 7,
+      "expected_paise": 129915
+    },
+    {
+      "day": "2026-12-17",
+      "channel": "zomato",
+      "orders": 5,
+      "expected_paise": 114239
+    },
+    {
+      "day": "2026-12-18",
+      "channel": "swiggy",
+      "orders": 12,
+      "expected_paise": 268917
+    },
+    {
+      "day": "2026-12-18",
+      "channel": "zomato",
+      "orders": 8,
+      "expected_paise": 128117
+    },
+    {
+      "day": "2026-12-19",
+      "channel": "swiggy",
+      "orders": 9,
+      "expected_paise": 251496
+    },
+    {
+      "day": "2026-12-19",
+      "channel": "zomato",
+      "orders": 8,
+      "expected_paise": 196988
+    },
+    {
+      "day": "2026-12-20",
+      "channel": "swiggy",
+      "orders": 13,
+      "expected_paise": 334429
+    },
+    {
+      "day": "2026-12-20",
+      "channel": "zomato",
+      "orders": 7,
+      "expected_paise": 101622
+    }
+  ]
+}
