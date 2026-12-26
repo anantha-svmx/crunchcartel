@@ -82,9 +82,10 @@ At **REPORT_TIME = 11 PM IST** (after closing), Vercel runs `/api/cron/daily-sum
       By channel: {{5}}
       Top items: {{6}}
       Heads-up: {{7}}
+      Open the owner app for details.
       ```
 
-   2. Wait for Meta to approve the template.
+   2. Wait for Meta to approve the template. (Meta rejects a template that starts or ends with a variable, which is why it ends with a plain line of text.)
    3. Set `WHATSAPP_TOKEN` (a permanent system-user token), `WHATSAPP_PHONE_NUMBER_ID` and `REPORT_WHATSAPP_TO` (e.g. `919876543210`, comma-separated).
    4. Meta charges per template message (a few paise per message).
 5. **Redeploy.** Check the job under Vercel → Settings → Cron Jobs.

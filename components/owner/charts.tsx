@@ -145,15 +145,24 @@ export function StackedColumns({ data, format }: { data: ColumnDatum[]; format: 
 
 // ── Horizontal bars: one series (top items) ──
 
-export function HBars({ rows, color = CHANNEL_COLOR.direct }: { rows: { key: string; label: string; value: number; display: string; note?: string }[]; color?: string }) {
-  const max = Math.max(1, ...rows.map((r) => r.value));
+export function HBars({
+  rows,
+  color = CHANNEL_COLOR.direct,
+  max: fixedMax,
+}: {
+  rows: { key: string; label: string; value: number; display: string; note?: string; color?: string }[];
+  color?: string;
+  /** A fixed scale (e.g. 5 for ratings). Default: the biggest row. */
+  max?: number;
+}) {
+  const max = fixedMax ?? Math.max(1, ...rows.map((r) => r.value));
   return (
     <ul className="space-y-2">
       {rows.map((r) => (
         <li key={r.key} className="grid grid-cols-[minmax(0,10rem)_1fr] items-center gap-3 text-small" title={r.note ? `${r.label}: ${r.display} · ${r.note}` : `${r.label}: ${r.display}`}>
           <span className="truncate text-muted">{r.label}</span>
           <span className="flex items-center gap-2">
-            <span className="h-3 rounded-r-[4px]" style={{ width: `${Math.max(1, (r.value / max) * 85)}%`, background: color }} />
+            <span className="h-3 rounded-r-[4px]" style={{ width: `${Math.max(1, (r.value / max) * 85)}%`, background: r.color ?? color }} />
             <span className="whitespace-nowrap tabular-nums text-text">{r.display}</span>
           </span>
         </li>
@@ -183,7 +192,7 @@ export function Heatmap({
 
   return (
     <div>
-      <div className="overflow-x-auto">
+      <div className="relative overflow-x-auto">
         <table className="w-full min-w-[36rem] border-separate border-spacing-[2px] text-caption" aria-label="Orders by weekday and hour">
           <thead>
             <tr>

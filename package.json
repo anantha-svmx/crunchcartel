@@ -7,7 +7,8 @@
     "build": "next build --turbopack",
     "start": "next start",
     "test": "vitest run",
-    "sample:report": "tsx scripts/sample-report.ts"
+    "sample:report": "tsx scripts/sample-report.ts",
+    "sample:feedback": "tsx scripts/sample-feedback.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -15,6 +16,7 @@
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.9",
     "next": "15.5.31",
+    "qrcode-generator": "^2.0.4",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "write-excel-file": "^4.1.23"
@@ -26,6 +28,8 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "fflate": "^0.8.4",
+    "jsqr": "^1.4.0",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4",
     "tsx": "^4.23.16",
     "typescript": "^5",

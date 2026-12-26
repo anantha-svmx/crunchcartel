@@ -299,6 +299,16 @@ function OrderCard({
             Undo<span className="sr-only"> to {STATUS_LABEL[back]}</span>
           </button>
         )}
+        {o.status !== "cancelled" && (
+          <Link
+            href={`/owner/feedback/sticker?order=${o.id}`}
+            target="_blank"
+            title="Print this order's feedback QR sticker"
+            className="inline-flex min-h-12 items-center rounded-control px-3 text-small text-muted hover:bg-surface-2 hover:text-text"
+          >
+            Sticker<span className="sr-only"> (opens in a new tab)</span>
+          </Link>
+        )}
         <button type="button" disabled={busy} onClick={() => onMove("cancelled")} className="min-h-12 rounded-control px-3 text-small text-muted hover:bg-surface-2 hover:text-danger">
           Cancel<span className="sr-only"> order</span>
         </button>

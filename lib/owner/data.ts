@@ -32,7 +32,8 @@ export type OwnerIngredient = StockIngredient & {
 
 export type Alert = {
   id: number;
-  kind: "item_off" | "item_on" | "low_stock";
+  kind: "item_off" | "item_on" | "low_stock" | "low_rating";
+  feedback_id: string | null;
   menu_code: string | null;
   ingredient_code: string | null;
   message: string;

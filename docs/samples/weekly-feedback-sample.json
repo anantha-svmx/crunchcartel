@@ -1,0 +1,1001 @@
+{
+  "from": "2026-12-14",
+  "to": "2026-12-20",
+  "total": 77,
+  "avg": 3.5064935064935066,
+  "prevTotal": 66,
+  "prevAvg": 3.621212121212121,
+  "lowRatings": 12,
+  "aspects": [
+    {
+      "key": "taste",
+      "label": "Taste",
+      "avg": 4.5,
+      "n": 38
+    },
+    {
+      "key": "crispiness",
+      "label": "Crispiness",
+      "avg": 4.315789473684211,
+      "n": 38
+    },
+    {
+      "key": "temperature",
+      "label": "Temperature on arrival",
+      "avg": 3.8157894736842106,
+      "n": 38
+    },
+    {
+      "key": "packaging",
+      "label": "Packaging",
+      "avg": 4.447368421052632,
+      "n": 38
+    },
+    {
+      "key": "portion",
+      "label": "Portion size",
+      "avg": 4.473684210526316,
+      "n": 38
+    }
+  ],
+  "byChannel": [
+    {
+      "channel": "direct",
+      "label": "WhatsApp / direct",
+      "n": 15,
+      "avg": 3.6666666666666665
+    },
+    {
+      "channel": "swiggy",
+      "label": "Swiggy",
+      "n": 31,
+      "avg": 3.967741935483871
+    },
+    {
+      "channel": "zomato",
+      "label": "Zomato",
+      "n": 31,
+      "avg": 2.967741935483871
+    }
+  ],
+  "items": [
+    {
+      "code": "CC010",
+      "name": "Loaded Fries",
+      "n": 5,
+      "avg": 2.4,
+      "byChannel": {
+        "direct": {
+          "n": 1,
+          "avg": 2
+        },
+        "swiggy": {
+          "n": 2,
+          "avg": 2.5
+        },
+        "zomato": {
+          "n": 2,
+          "avg": 2.5
+        },
+        "other": null
+      },
+      "aspects": {
+        "taste": 4.5,
+        "crispiness": 1,
+        "temperature": 5,
+        "packaging": 4,
+        "portion": 5
+      }
+    },
+    {
+      "code": "CC009",
+      "name": "Peri Peri Fries",
+      "n": 5,
+      "avg": 3,
+      "byChannel": {
+        "direct": null,
+        "swiggy": {
+          "n": 2,
+          "avg": 4
+        },
+        "zomato": {
+          "n": 3,
+          "avg": 2.3333333333333335
+        },
+        "other": null
+      },
+      "aspects": {
+        "taste": 5,
+        "crispiness": 4,
+        "temperature": 2,
+        "packaging": 5,
+        "portion": 5
+      }
+    },
+    {
+      "code": "CC002",
+      "name": "Chicken Peri Peri Popcorn",
+      "n": 4,
+      "avg": 3,
+      "byChannel": {
+        "direct": null,
+        "swiggy": {
+          "n": 1,
+          "avg": 4
+        },
+        "zomato": {
+          "n": 3,
+          "avg": 2.6666666666666665
+        },
+        "other": null
+      },
+      "aspects": {
+        "taste": 4.5,
+        "crispiness": 4,
+        "temperature": 3.5,
+        "packaging": 4.5,
+        "portion": 5
+      }
+    },
+    {
+      "code": "CC016",
+      "name": "Paneer Tikka Momos",
+      "n": 3,
+      "avg": 3,
+      "byChannel": {
+        "direct": null,
+        "swiggy": null,
+        "zomato": {
+          "n": 3,
+          "avg": 3
+        },
+        "other": null
+      },
+      "aspects": {
+        "taste": 4.5,
+        "crispiness": 4.5,
+        "temperature": 3.5,
+        "packaging": 2.5,
+        "portion": 4.5
+      }
+    },
+    {
+      "code": "CC020",
+      "name": "Onion Samosa",
+      "n": 1,
+      "avg": 3,
+      "byChannel": {
+        "direct": null,
+        "swiggy": null,
+        "zomato": {
+          "n": 1,
+          "avg": 3
+        },
+        "other": null
+      },
+      "aspects": {
+        "taste": null,
+        "crispiness": null,
+        "temperature": null,
+        "packaging": null,
+        "portion": null
+      }
+    },
+    {
+      "code": "CC011",
+      "name": "Veg Burger",
+      "n": 1,
+      "avg": 3,
+      "byChannel": {
+        "direct": null,
+        "swiggy": null,
+        "zomato": {
+          "n": 1,
+          "avg": 3
+        },
+        "other": null
+      },
+      "aspects": {
+        "taste": 5,
+        "crispiness": 5,
+        "temperature": 2,
+        "packaging": 4,
+        "portion": 4
+      }
+    },
+    {
+      "code": "CC022",
+      "name": "Veg Spring Roll",
+      "n": 1,
+      "avg": 3,
+      "byChannel": {
+        "direct": null,
+        "swiggy": {
+          "n": 1,
+          "avg": 3
+        },
+        "zomato": null,
+        "other": null
+      },
+      "aspects": {
+        "taste": 5,
+        "crispiness": 1,
+        "temperature": 5,
+        "packaging": 4,
+        "portion": 5
+      }
+    },
+    {
+      "code": "CC017",
+      "name": "Chicken Momos",
+      "n": 11,
+      "avg": 3.1818181818181817,
+      "byChannel": {
+        "direct": {
+          "n": 2,
+          "avg": 2.5
+        },
+        "swiggy": {
+          "n": 3,
+          "avg": 4
+        },
+        "zomato": {
+          "n": 6,
+          "avg": 3
+        },
+        "other": null
+      },
+      "aspects": {
+        "taste": 4.5,
+        "crispiness": 4.833333333333333,
+        "temperature": 3.6666666666666665,
+        "packaging": 4,
+        "portion": 4.666666666666667
+      }
+    },
+    {
+      "code": "CC005",
+      "name": "Chicken Peri Peri Strips",
+      "n": 4,
+      "avg": 3.25,
+      "byChannel": {
+        "direct": {
+          "n": 1,
+          "avg": 4
+        },
+        "swiggy": {
+          "n": 1,
+          "avg": 4
+        },
+        "zomato": {
+          "n": 2,
+          "avg": 2.5
+        },
+        "other": null
+      },
+      "aspects": {
+        "taste": 4.666666666666667,
+        "crispiness": 4.333333333333333,
+        "temperature": 3.3333333333333335,
+        "packaging": 4.666666666666667,
+        "portion": 4.333333333333333
+      }
+    },
+    {
+      "code": "CC028",
+      "name": "Power Play Combo",
+      "n": 4,
+      "avg": 3.25,
+      "byChannel": {
+        "direct": {
+          "n": 1,
+          "avg": 4
+        },
+        "swiggy": null,
+        "zomato": {
+          "n": 3,
+          "avg": 3
+        },
+        "other": null
+      },
+      "aspects": {
+        "taste": 4,
+        "crispiness": 5,
+        "temperature": 3.25,
+        "packaging": 4.75,
+        "portion": 4.75
+      }
+    },
+    {
+      "code": "CC014",
+      "name": "Veg Momos",
+      "n": 4,
+      "avg": 3.25,
+      "byChannel": {
+        "direct": {
+          "n": 1,
+          "avg": 4
+        },
+        "swiggy": {
+          "n": 1,
+          "avg": 4
+        },
+        "zomato": {
+          "n": 2,
+          "avg": 2.5
+        },
+        "other": null
+      },
+      "aspects": {
+        "taste": 4,
+        "crispiness": 5,
+        "temperature": 5,
+        "packaging": 5,
+        "portion": 4
+      }
+    },
+    {
+      "code": "CC023",
+      "name": "Chicken Spring Roll",
+      "n": 3,
+      "avg": 3.3333333333333335,
+      "byChannel": {
+        "direct": null,
+        "swiggy": {
+          "n": 3,
+          "avg": 3.3333333333333335
+        },
+        "zomato": null,
+        "other": null
+      },
+      "aspects": {
+        "taste": 4,
+        "crispiness": 5,
+        "temperature": 5,
+        "packaging": 4,
+        "portion": 4
+      }
+    },
+    {
+      "code": "CC001",
+      "name": "Chicken Popcorn",
+      "n": 8,
+      "avg": 3.375,
+      "byChannel": {
+        "direct": {
+          "n": 3,
+          "avg": 4
+        },
+        "swiggy": {
+          "n": 1,
+          "avg": 4
+        },
+        "zomato": {
+          "n": 4,
+          "avg": 2.75
+        },
+        "other": null
+      },
+      "aspects": {
+        "taste": 4.4,
+        "crispiness": 4.6,
+        "temperature": 2.6,
+        "packaging": 4.4,
+        "portion": 4.4
+      }
+    },
+    {
+      "code": "CC007",
+      "name": "Chicken Wings",
+      "n": 4,
+      "avg": 3.5,
+      "byChannel": {
+        "direct": {
+          "n": 1,
+          "avg": 4
+        },
+        "swiggy": {
+          "n": 2,
+          "avg": 4
+        },
+        "zomato": {
+          "n": 1,
+          "avg": 2
+        },
+        "other": null
+      },
+      "aspects": {
+        "taste": 4,
+        "crispiness": 4.5,
+        "temperature": 4,
+        "packaging": 4.5,
+        "portion": 4.5
+      }
+    },
+    {
+      "code": "CC024",
+      "name": "Veg Sandwich",
+      "n": 4,
+      "avg": 3.5,
+      "byChannel": {
+        "direct": null,
+        "swiggy": {
+          "n": 2,
+          "avg": 4
+        },
+        "zomato": {
+          "n": 2,
+          "avg": 3
+        },
+        "other": null
+      },
+      "aspects": {
+        "taste": null,
+        "crispiness": null,
+        "temperature": null,
+        "packaging": null,
+        "portion": null
+      }
+    },
+    {
+      "code": "CC018",
+      "name": "Chicken Peri Peri Momos",
+      "n": 2,
+      "avg": 3.5,
+      "byChannel": {
+        "direct": null,
+        "swiggy": {
+          "n": 1,
+          "avg": 4
+        },
+        "zomato": {
+          "n": 1,
+          "avg": 3
+        },
+        "other": null
+      },
+      "aspects": {
+        "taste": 4.5,
+        "crispiness": 4.5,
+        "temperature": 3,
+        "packaging": 4.5,
+        "portion": 4.5
+      }
+    },
+    {
+      "code": "CC030",
+      "name": "Sixer Combo",
+      "n": 7,
+      "avg": 3.5714285714285716,
+      "byChannel": {
+        "direct": {
+          "n": 1,
+          "avg": 4
+        },
+        "swiggy": {
+          "n": 4,
+          "avg": 3.5
+        },
+        "zomato": {
+          "n": 2,
+          "avg": 3.5
+        },
+        "other": null
+      },
+      "aspects": {
+        "taste": 4.5,
+        "crispiness": 4.5,
+        "temperature": 4.5,
+        "packaging": 4.5,
+        "portion": 4.5
+      }
+    },
+    {
+      "code": "CC004",
+      "name": "Chicken Strips",
+      "n": 3,
+      "avg": 3.6666666666666665,
+      "byChannel": {
+        "direct": {
+          "n": 1,
+          "avg": 4
+        },
+        "swiggy": {
+          "n": 1,
+          "avg": 3
+        },
+        "zomato": {
+          "n": 1,
+          "avg": 4
+        },
+        "other": null
+      },
+      "aspects": {
+        "taste": 5,
+        "crispiness": 1,
+        "temperature": 5,
+        "packaging": 4,
+        "portion": 5
+      }
+    },
+    {
+      "code": "CC013",
+      "name": "Crispy Chicken Burger",
+      "n": 6,
+      "avg": 4,
+      "byChannel": {
+        "direct": {
+          "n": 1,
+          "avg": 4
+        },
+        "swiggy": {
+          "n": 5,
+          "avg": 4
+        },
+        "zomato": null,
+        "other": null
+      },
+      "aspects": {
+        "taste": 4.333333333333333,
+        "crispiness": 4,
+        "temperature": 4.333333333333333,
+        "packaging": 4.333333333333333,
+        "portion": 4.333333333333333
+      }
+    },
+    {
+      "code": "CC026",
+      "name": "Ghee Bread Toast",
+      "n": 5,
+      "avg": 4,
+      "byChannel": {
+        "direct": {
+          "n": 1,
+          "avg": 4
+        },
+        "swiggy": {
+          "n": 2,
+          "avg": 4.5
+        },
+        "zomato": {
+          "n": 2,
+          "avg": 3.5
+        },
+        "other": null
+      },
+      "aspects": {
+        "taste": 5,
+        "crispiness": 4.5,
+        "temperature": 4.5,
+        "packaging": 4.5,
+        "portion": 4.5
+      }
+    },
+    {
+      "code": "CC029",
+      "name": "Wicket Break Combo",
+      "n": 4,
+      "avg": 4,
+      "byChannel": {
+        "direct": {
+          "n": 2,
+          "avg": 4
+        },
+        "swiggy": {
+          "n": 2,
+          "avg": 4
+        },
+        "zomato": null,
+        "other": null
+      },
+      "aspects": {
+        "taste": 4.333333333333333,
+        "crispiness": 4,
+        "temperature": 4.333333333333333,
+        "packaging": 4,
+        "portion": 4
+      }
+    },
+    {
+      "code": "CC006",
+      "name": "Chicken Cheese Ball",
+      "n": 3,
+      "avg": 4,
+      "byChannel": {
+        "direct": {
+          "n": 1,
+          "avg": 4
+        },
+        "swiggy": null,
+        "zomato": {
+          "n": 2,
+          "avg": 4
+        },
+        "other": null
+      },
+      "aspects": {
+        "taste": 5,
+        "crispiness": 5,
+        "temperature": 4,
+        "packaging": 5,
+        "portion": 4
+      }
+    },
+    {
+      "code": "CC019",
+      "name": "Chicken Tikka Momos",
+      "n": 3,
+      "avg": 4,
+      "byChannel": {
+        "direct": null,
+        "swiggy": {
+          "n": 2,
+          "avg": 4
+        },
+        "zomato": {
+          "n": 1,
+          "avg": 4
+        },
+        "other": null
+      },
+      "aspects": {
+        "taste": 4.333333333333333,
+        "crispiness": 4.666666666666667,
+        "temperature": 4.666666666666667,
+        "packaging": 4.666666666666667,
+        "portion": 4.333333333333333
+      }
+    },
+    {
+      "code": "CC003",
+      "name": "Chicken Nuggets",
+      "n": 2,
+      "avg": 4,
+      "byChannel": {
+        "direct": {
+          "n": 1,
+          "avg": 4
+        },
+        "swiggy": null,
+        "zomato": {
+          "n": 1,
+          "avg": 4
+        },
+        "other": null
+      },
+      "aspects": {
+        "taste": 5,
+        "crispiness": 4,
+        "temperature": 5,
+        "packaging": 4,
+        "portion": 4
+      }
+    },
+    {
+      "code": "CC021",
+      "name": "Chicken Samosa",
+      "n": 2,
+      "avg": 4,
+      "byChannel": {
+        "direct": null,
+        "swiggy": {
+          "n": 1,
+          "avg": 4
+        },
+        "zomato": {
+          "n": 1,
+          "avg": 4
+        },
+        "other": null
+      },
+      "aspects": {
+        "taste": null,
+        "crispiness": null,
+        "temperature": null,
+        "packaging": null,
+        "portion": null
+      }
+    },
+    {
+      "code": "CC015",
+      "name": "Corn and Cheese Momos",
+      "n": 2,
+      "avg": 4,
+      "byChannel": {
+        "direct": {
+          "n": 1,
+          "avg": 4
+        },
+        "swiggy": {
+          "n": 1,
+          "avg": 4
+        },
+        "zomato": null,
+        "other": null
+      },
+      "aspects": {
+        "taste": 5,
+        "crispiness": 4,
+        "temperature": 5,
+        "packaging": 5,
+        "portion": 4
+      }
+    },
+    {
+      "code": "CC027",
+      "name": "Match Starter Combo",
+      "n": 2,
+      "avg": 4,
+      "byChannel": {
+        "direct": null,
+        "swiggy": {
+          "n": 2,
+          "avg": 4
+        },
+        "zomato": null,
+        "other": null
+      },
+      "aspects": {
+        "taste": 5,
+        "crispiness": 3,
+        "temperature": 4,
+        "packaging": 5,
+        "portion": 4
+      }
+    },
+    {
+      "code": "CC012",
+      "name": "Chicken Burger",
+      "n": 1,
+      "avg": 4,
+      "byChannel": {
+        "direct": null,
+        "swiggy": {
+          "n": 1,
+          "avg": 4
+        },
+        "zomato": null,
+        "other": null
+      },
+      "aspects": {
+        "taste": 5,
+        "crispiness": 4,
+        "temperature": 4,
+        "packaging": 5,
+        "portion": 4
+      }
+    },
+    {
+      "code": "CC025",
+      "name": "Veg Cheese Sandwich",
+      "n": 1,
+      "avg": 5,
+      "byChannel": {
+        "direct": null,
+        "swiggy": {
+          "n": 1,
+          "avg": 5
+        },
+        "zomato": null,
+        "other": null
+      },
+      "aspects": {
+        "taste": 5,
+        "crispiness": 5,
+        "temperature": 5,
+        "packaging": 5,
+        "portion": 5
+      }
+    }
+  ],
+  "complaints": [
+    {
+      "theme": "cold",
+      "label": "Arrived cold",
+      "count": 20,
+      "share": 0.2597402597402597,
+      "channels": [
+        {
+          "channel": "zomato",
+          "n": 20
+        }
+      ],
+      "items": [
+        {
+          "code": "CC001",
+          "name": "Chicken Popcorn",
+          "n": 4
+        },
+        {
+          "code": "CC009",
+          "name": "Peri Peri Fries",
+          "n": 3
+        },
+        {
+          "code": "CC017",
+          "name": "Chicken Momos",
+          "n": 2
+        }
+      ],
+      "quotes": [
+        {
+          "text": "arrived cold",
+          "rating": 2,
+          "channel": "zomato"
+        },
+        {
+          "text": "arrived cold",
+          "rating": 2,
+          "channel": "zomato"
+        }
+      ],
+      "skew": "partner"
+    },
+    {
+      "theme": "soggy",
+      "label": "Not crispy / soggy",
+      "count": 4,
+      "share": 0.05194805194805195,
+      "channels": [
+        {
+          "channel": "swiggy",
+          "n": 2
+        },
+        {
+          "channel": "direct",
+          "n": 1
+        },
+        {
+          "channel": "zomato",
+          "n": 1
+        }
+      ],
+      "items": [
+        {
+          "code": "CC010",
+          "name": "Loaded Fries",
+          "n": 4
+        },
+        {
+          "code": "CC023",
+          "name": "Chicken Spring Roll",
+          "n": 1
+        },
+        {
+          "code": "CC004",
+          "name": "Chicken Strips",
+          "n": 1
+        }
+      ],
+      "quotes": [
+        {
+          "text": "soggy by the time it came",
+          "rating": 2,
+          "channel": "swiggy"
+        },
+        {
+          "text": "soggy by the time it came",
+          "rating": 2,
+          "channel": "direct"
+        }
+      ],
+      "skew": null
+    },
+    {
+      "theme": "packaging",
+      "label": "Packaging (leaks, spills, crushed)",
+      "count": 2,
+      "share": 0.025974025974025976,
+      "channels": [
+        {
+          "channel": "zomato",
+          "n": 2
+        }
+      ],
+      "items": [
+        {
+          "code": "CC017",
+          "name": "Chicken Momos",
+          "n": 2
+        },
+        {
+          "code": "CC007",
+          "name": "Chicken Wings",
+          "n": 1
+        },
+        {
+          "code": "CC016",
+          "name": "Paneer Tikka Momos",
+          "n": 1
+        }
+      ],
+      "quotes": [
+        {
+          "text": "gravy leaked all over the bag",
+          "rating": 2,
+          "channel": "zomato"
+        },
+        {
+          "text": "gravy leaked all over the bag",
+          "rating": 2,
+          "channel": "zomato"
+        }
+      ],
+      "skew": null
+    }
+  ],
+  "trending": [
+    {
+      "code": "CC010",
+      "name": "Loaded Fries",
+      "weekAvg": 2.4,
+      "weekN": 5,
+      "baseAvg": 3.88,
+      "baseN": 17,
+      "delta": -1.48,
+      "worstAspect": null
+    }
+  ],
+  "channelsDown": [
+    {
+      "channel": "zomato",
+      "label": "Zomato",
+      "weekAvg": 2.97,
+      "weekN": 31,
+      "baseAvg": 3.71,
+      "baseN": 79,
+      "delta": -0.74
+    }
+  ],
+  "fixes": [
+    {
+      "title": "Food quality / hygiene",
+      "why": "1 rating this week mentions raw, stale, hair, smell or stomach trouble.",
+      "steps": [
+        "Urgent: contact this customer today, apologise, and find out which item and batch it was.",
+        "Check hairnets and gloves, the fridge and freezer temperatures, and discard anything past its use-by date.",
+        "Cook chicken to 75 C inside and write it in the daily temperature log (FSSAI hygiene record)."
+      ],
+      "urgent": true
+    },
+    {
+      "title": "Fix: Arrived cold",
+      "why": "20 of 77 ratings this week (26%).",
+      "steps": [
+        "Most came from Swiggy / Zomato: long pickup waits make food go cold. Mark Ready only when the rider is at the counter.",
+        "Pack in foil-lined or insulated bags, and seal the bag only when the rider arrives.",
+        "Keep cooked food in a hot-hold cabinet (60 C or more) until packing starts.",
+        "Look at the longest deliveries (K R Puram and Anandapura): consider a smaller radius or a faster hand-off at peak hours."
+      ],
+      "urgent": false
+    },
+    {
+      "title": "Fix: Not crispy / soggy",
+      "why": "4 of 77 ratings this week (5%). Mostly on Loaded Fries (4).",
+      "steps": [
+        "Use vented boxes or put a paper liner under fried items, and let steam escape for 30 to 60 seconds before closing the lid.",
+        "Fry to order and pack within 3 minutes. Don't hold fried food under the lamp for more than 5 minutes.",
+        "Check the oil is 175 to 180 C and don't overload the basket: a crowded basket steams instead of crisping."
+      ],
+      "urgent": false
+    },
+    {
+      "title": "Fix: Packaging (leaks, spills, crushed)",
+      "why": "2 of 77 ratings this week (3%). Mostly on Chicken Momos (2).",
+      "steps": [
+        "Use leak-proof tubs with tight lids for gravies and dips, and seal the box with a tape strip.",
+        "Put a second bag around anything wet, and stand the box upright in the bag.",
+        "Do a shake test on 2 packed orders per shift: if it moves or leaks, change the packing for that item."
+      ],
+      "urgent": false
+    },
+    {
+      "title": "Zomato ratings fell",
+      "why": "Zomato average fell from 3.7 (79 ratings) to 3.0 (31 ratings). Most common complaint there: Arrived cold (20).",
+      "steps": [
+        "Most came from Swiggy / Zomato: long pickup waits make food go cold. Mark Ready only when the rider is at the counter.",
+        "Pack in foil-lined or insulated bags, and seal the bag only when the rider arrives."
+      ]
+    }
+  ]
+}

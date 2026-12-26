@@ -102,7 +102,7 @@ export function SalesTab({ data, grain, setGrain }: { data: ReportBundle; grain:
         <>
           <section className={card}>
             <h2 className="font-display text-h4">By channel</h2>
-            <div className="mt-3 overflow-x-auto">
+            <div className="relative mt-3 overflow-x-auto">
               <table className="w-full min-w-[40rem] text-small">
                 <thead>
                   <tr className="border-b border-surface-2">
@@ -167,13 +167,13 @@ export function SalesTab({ data, grain, setGrain }: { data: ReportBundle; grain:
               <ChannelLegend />
             </div>
             {/* Scrolls sideways on a phone rather than shrinking the labels. */}
-            <div className="-mx-2 mt-2 overflow-x-auto px-2">
+            <div className="relative -mx-2 mt-2 overflow-x-auto px-2">
               <div className="min-w-[36rem]">
                 <StackedColumns data={columns} format={(p) => rs(p)} />
               </div>
             </div>
 
-            <div className="mt-6 overflow-x-auto">
+            <div className="relative mt-6 overflow-x-auto">
               <table className="w-full min-w-[44rem] text-small">
                 <thead>
                   <tr className="border-b border-surface-2">
@@ -363,7 +363,7 @@ export function ItemsTab({ data }: { data: ReportBundle }) {
                 ]}
               />
             </div>
-            <div className="mt-3 overflow-x-auto">
+            <div className="relative mt-3 overflow-x-auto">
               <table className="w-full min-w-[48rem] text-small">
                 <thead>
                   <tr className="border-b border-surface-2">
@@ -516,7 +516,7 @@ export function PayoutsTab({ data, onChange }: { data: ReportBundle; onChange: (
         {!data.settlements.length ? (
           <p className="mt-4 text-muted">No settlements entered for these dates. Add one from a Swiggy / Zomato statement below.</p>
         ) : (
-          <div className="mt-4 overflow-x-auto">
+          <div className="relative mt-4 overflow-x-auto">
             <table className="w-full min-w-[52rem] text-small">
               <thead>
                 <tr className="border-b border-surface-2">

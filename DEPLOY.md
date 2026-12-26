@@ -48,6 +48,14 @@ Changes show on the site within 60 seconds. Read feedback in **Table Editor → 
 2. Want to try it with sample numbers first? Run `supabase/samples/dummy_sales.sql` (4 weeks of made-up orders, 23 Nov – 20 Dec 2026, tagged `[dummy]`). The clean-up lines are at the bottom of that file. It doesn't touch stock.
 3. Nightly WhatsApp / email summary (optional): see `docs/sales-reports.md` → "Daily summary".
 
+### Feedback and QR stickers (`/owner/feedback`)
+
+1. Run `supabase/migrations/20261227000100_feedback.sql` (after the reports migration: it uses the same job key). It gives every order a random sticker code, moves the public form behind a checked database function, and adds alerts for ratings of 2 or less.
+2. Open `/owner/feedback`, and under **Inbox → Coupon message** write what people who leave a number will get. Until you do, no coupon can be sent.
+3. Print stickers: on the dashboard, each order card has a **Sticker** link (a QR for that order). For a pre-printed roll, use **Feedback → QR sticker (A7)**. Test-scan one before a batch.
+4. Instant alerts and the Monday summary by email / WhatsApp are optional: see `docs/feedback.md` → "Setup". The in-app alert (red banner and **Alerts**) works without them.
+5. Want to try it first? Run `supabase/samples/dummy_sales.sql`, then `supabase/samples/dummy_feedback.sql`. Clean-up lines are at the bottom of each (feedback first).
+
 Rules: an item is **sold out** when the portions possible fall below **3**, and back **on** at 3 or more. To change the 3, edit `settings.min_portions` in Table Editor. Frying oil and seasoning (`is_minor`) never limit portions. Run the tests with `npm test`.
 
 ## 2. Vercel
@@ -72,6 +80,8 @@ Rules: an item is **sold out** when the portions possible fall below **3**, and 
    | `REPORT_JOB_KEY` | from **Reports → Daily summary → Set up automatic sending** |
    | `RESEND_API_KEY`, `REPORT_EMAIL_FROM`, `REPORT_EMAIL_TO` | for email |
    | `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `REPORT_WHATSAPP_TO` | for WhatsApp |
+
+   The same keys also send the instant low-rating alert and the Monday feedback summary (`docs/feedback.md`).
 
 4. **Deploy.** Every push to `main` redeploys automatically.
 5. When you get the Swiggy/Zomato links: add them as env vars, then **Deployments → ⋯ → Redeploy**. `NEXT_PUBLIC_*` values are baked in at build time.

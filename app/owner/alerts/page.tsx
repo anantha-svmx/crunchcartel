@@ -60,7 +60,7 @@ export default function AlertsPage() {
       ) : (
         <>
           {data.open.length === 0 ? (
-            <p className={`${card} mt-6 text-success`}>All clear. Nothing to switch, nothing running low.</p>
+            <p className={`${card} mt-6 text-success`}>All clear. Nothing to switch, nothing running low, no unhappy customers waiting.</p>
           ) : (
             <ul className="mt-6 grid gap-4 md:grid-cols-2">
               {data.open.map((a) =>
@@ -73,6 +73,18 @@ export default function AlertsPage() {
                       <Link href="/owner/stock/purchase" className={btn.primary}>Add purchase</Link>
                       <button type="button" onClick={() => patch(a.id, { resolved_at: new Date().toISOString(), resolution: "dismissed" })} className={btn.ghost}>
                         Dismiss
+                      </button>
+                    </div>
+                  </li>
+                ) : a.kind === "low_rating" ? (
+                  <li key={a.id} className={`${card} border-l-4 border-danger`}>
+                    <p className="text-caption font-semibold uppercase tracking-wider text-danger">Low rating</p>
+                    <p className="mt-1 font-semibold">{a.message}</p>
+                    <p className="text-caption text-muted">{when(a.created_at)}</p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      <Link href="/owner/feedback?view=low" className={btn.primary}>Open feedback</Link>
+                      <button type="button" onClick={() => patch(a.id, { resolved_at: new Date().toISOString(), resolution: "done" })} className={btn.ghost}>
+                        Mark handled
                       </button>
                     </div>
                   </li>

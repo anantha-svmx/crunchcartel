@@ -20,6 +20,7 @@ const NAV = [
   { href: "/owner/stock/wastage", label: "Wastage" },
   { href: "/owner/alerts", label: "Alerts" },
   { href: "/owner/reports", label: "Reports" },
+  { href: "/owner/feedback", label: "Feedback" },
   { href: "/owner/costing", label: "Costing" },
 ];
 
@@ -61,8 +62,35 @@ function Unlocked({ children }: { children: React.ReactNode }) {
   return (
     <>
       <OwnerNav onLock={async () => { await supabase.rpc("lock_owner"); await check(); }} />
+      <LowRatingBanner />
       <main className={`${container} pb-16 pt-6`}>{children}</main>
     </>
+  );
+}
+
+/** Shows on every owner screen the moment a rating of 2 or less comes in (Realtime), until it is handled. */
+function LowRatingBanner() {
+  const { data } = useLive(async () => {
+    const { data, error } = await supabase.from("alerts").select("id, message").eq("kind", "low_rating").is("resolved_at", null).order("created_at", { ascending: false });
+    if (error) throw new Error(error.message);
+    return data as { id: number; message: string }[];
+  }, ["alerts"]);
+  if (!data?.length) return null;
+  return (
+    <div role="alert" className="border-b border-danger/40 bg-surface">
+      <div className={`${container} flex flex-wrap items-center justify-between gap-2 py-2 text-small`}>
+        <p>
+          <span className="font-semibold text-danger">
+            <span aria-hidden="true">▼ </span>
+            {data.length === 1 ? "Low rating:" : `${data.length} low ratings:`}
+          </span>{" "}
+          {data[0].message}
+        </p>
+        <Link href="/owner/feedback?view=low" className="inline-flex min-h-11 items-center font-semibold text-accent hover:underline">
+          Open feedback →
+        </Link>
+      </div>
+    </div>
   );
 }
 

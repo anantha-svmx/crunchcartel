@@ -1,48 +1,87 @@
 "use server";
 
+import { after } from "next/server";
+import { LOW_RATING_MAX, type FbChannel } from "@/lib/feedback/constants";
+import { notifyLowRating } from "@/lib/feedback/notify";
+import { parseFeedbackForm, type FeedbackErrors } from "@/lib/feedback/validate";
 import { anonClient } from "@/lib/supabase/anon";
 
-export type FeedbackField = "rating" | "message" | "phone" | "name";
 export type FeedbackState = {
   status: "idle" | "ok" | "error";
   message: string;
-  errors?: Partial<Record<FeedbackField, string>>;
+  detail?: string;
+  errors?: FeedbackErrors;
+  /** What the person typed, handed back after an error: React clears an uncontrolled form after every action. */
+  values?: Record<string, string>;
 };
 
-const CHANNELS = ["whatsapp", "swiggy", "zomato", "other"] as const;
-const text = (v: FormDataEntryValue | null) => (typeof v === "string" ? v.trim() : "");
+const KEPT = ["rating", "taste", "crispiness", "temperature", "packaging", "portion", "message", "phone", "consent", "channel"];
+const keep = (form: FormData): Record<string, string> =>
+  Object.fromEntries(KEPT.flatMap((k) => (typeof form.get(k) === "string" && form.get(k) !== "" ? [[k, String(form.get(k))]] : [])));
+
+type Saved =
+  | { duplicate: true }
+  | { id: string; rating: number; channel: FbChannel | null; has_phone: boolean; order_ref: string | null; items: string[] };
 
 export async function submitFeedback(_prev: FeedbackState, form: FormData): Promise<FeedbackState> {
   // Honeypot: real people never see or fill this field.
-  if (text(form.get("company"))) return { status: "ok", message: "Thanks. The crew will read it." };
+  if (form.get("company")) return { status: "ok", message: "Thank you!", detail: "The crew will read it." };
 
-  const name = text(form.get("name"));
-  const phone = text(form.get("phone")).replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "");
-  const channel = text(form.get("channel"));
-  const rating = Number(text(form.get("rating")));
-  const message = text(form.get("message"));
+  const parsed = parseFeedbackForm(form);
+  if (!parsed.ok) return { status: "error", message: "Check the highlighted fields.", errors: parsed.errors, values: keep(form) };
+  const v = parsed.value;
 
-  const errors: FeedbackState["errors"] = {};
-  if (!Number.isInteger(rating) || rating < 1 || rating > 5) errors.rating = "Pick a rating from 1 to 5.";
-  if (message.length < 5) errors.message = "Tell us a bit more (5 characters or more).";
-  if (message.length > 1000) errors.message = "Keep it under 1000 characters.";
-  if (phone && !/^\d{10}$/.test(phone)) errors.phone = "Use a 10-digit mobile number, or leave it blank.";
-  if (name.length > 80) errors.name = "Keep the name under 80 characters.";
-  if (Object.keys(errors).length) return { status: "error", message: "Check the highlighted fields.", errors };
-
-  const { error } = await anonClient()
-    .from("feedback")
-    .insert({
-      name: name || null,
-      phone: phone || null,
-      channel: (CHANNELS as readonly string[]).includes(channel) ? channel : null,
-      rating,
-      message,
-    });
+  const { data, error } = await anonClient().rpc("submit_feedback", {
+    p_code: v.code,
+    p_rating: v.rating,
+    p_taste: v.aspects.taste ?? null,
+    p_crispiness: v.aspects.crispiness ?? null,
+    p_temperature: v.aspects.temperature ?? null,
+    p_packaging: v.aspects.packaging ?? null,
+    p_portion: v.aspects.portion ?? null,
+    p_message: v.message,
+    p_phone: v.phone,
+    p_consent: v.consent,
+    p_channel: v.channel,
+  });
 
   if (error) {
-    console.error("feedback insert failed", error.message);
-    return { status: "error", message: "Couldn't send that. Try again in a minute, or message us on WhatsApp." };
+    console.error("feedback failed", error.message);
+    return {
+      status: "error",
+      message: /Too many/.test(error.message)
+        ? "We're getting a lot of messages right now. Please try again in a little while."
+        : "Couldn't send that. Try again in a minute, or message us on WhatsApp.",
+      values: keep(form),
+    };
   }
-  return { status: "ok", message: "Thanks. The crew will read it." };
+
+  const saved = data as Saved;
+  if ("duplicate" in saved) return { status: "ok", message: "Thank you!", detail: "We already have your feedback for this order." };
+
+  // Tell the owner straight away. After the response, so the customer isn't kept waiting.
+  if (saved.rating <= LOW_RATING_MAX) {
+    after(async () => {
+      try {
+        await notifyLowRating({
+          rating: saved.rating,
+          channel: saved.channel,
+          message: v.message,
+          items: saved.items,
+          orderRef: saved.order_ref,
+          hasPhone: saved.has_phone,
+          aspects: v.aspects,
+        });
+      } catch (e) {
+        console.error("low-rating notification failed", e instanceof Error ? e.message : e);
+      }
+    });
+  }
+
+  const sorry = saved.rating <= LOW_RATING_MAX ? "Sorry we let you down. We've flagged this to the owner." : "The crew reads every one.";
+  return {
+    status: "ok",
+    message: "Thank you!",
+    detail: saved.has_phone ? `${sorry} We'll WhatsApp your coupon soon.` : sorry,
+  };
 }
