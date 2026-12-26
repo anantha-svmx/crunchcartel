@@ -10,7 +10,7 @@ export function RestaurantJsonLd() {
     url: site.url,
     description: site.description,
     image: `${site.url}/opengraph-image`,
-    logo: `${site.url}/icon.svg`,
+    logo: `${site.url}/logo.png`,
     ...(site.whatsapp && { telephone: displayPhone().replace(/\s/g, "") }),
     servesCuisine: ["Fried chicken", "Fast food", "Momos", "Snacks"],
     priceRange: "₹",

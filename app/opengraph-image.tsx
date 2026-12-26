@@ -1,12 +1,16 @@
 import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { site } from "@/lib/site";
 
 export const alt = "Crunch Cartel: fried chicken and snacks, delivered in Bengaluru East";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-/** Share card for WhatsApp, Instagram and search. Swap for a real photo later if you like. */
-export default function OpengraphImage() {
+/** Share card for WhatsApp, Instagram and search. */
+export default async function OpengraphImage() {
+  const logo = await readFile(join(process.cwd(), "public/logo.png"));
+  const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
   return new ImageResponse(
     (
       <div
@@ -22,25 +26,8 @@ export default function OpengraphImage() {
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              width: 88,
-              height: 88,
-              borderRadius: 20,
-              background: "#E8B04A",
-              color: "#0D0D0D",
-              fontSize: 40,
-              fontWeight: 800,
-            }}
-          >
-            CC
-          </div>
-          <div style={{ fontSize: 44, fontWeight: 800 }}>Crunch Cartel</div>
-        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse needs a plain img */}
+        <img src={logoSrc} width={160} height={147} alt="" style={{ transform: "rotate(-6deg)" }} />
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 84, fontWeight: 800, lineHeight: 1.05 }}>Crew&apos;s hungry?</div>
           <div style={{ fontSize: 84, fontWeight: 800, lineHeight: 1.05, color: "#E8B04A" }}>

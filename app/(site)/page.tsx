@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import logo from "@/public/logo.png";
 import { MenuSoon } from "@/components/MenuSoon";
 import { MenuTile } from "@/components/MenuTile";
 import { OpenStatus } from "@/components/OpenStatus";
@@ -19,13 +21,14 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Hero: type-led, no image, so it paints fast on mobile data. */}
+      {/* Hero: type-led, so it paints fast on mobile data. */}
       <section className="relative overflow-hidden border-b border-surface-2">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-24 -top-24 size-[28rem] rounded-full bg-[radial-gradient(circle,rgba(232,176,74,0.22),transparent_65%)]"
         />
-        <div className={`${container} relative py-14 md:py-24`}>
+        <div className={`${container} relative grid items-center gap-8 py-14 md:grid-cols-[1fr_auto] md:py-24`}>
+          <div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <span className="text-caption text-muted">
               {site.hours.days} · {site.hours.label}
@@ -40,6 +43,14 @@ export default async function HomePage() {
             {site.areas.at(-1)}.
           </p>
           <OrderButtons className="mt-8 max-w-xl" />
+          </div>
+          {/* Desktop only: phones already see the logo in the header. */}
+          <Image
+            src={logo}
+            alt=""
+            sizes="(min-width: 1024px) 340px, 260px"
+            className="hidden w-[260px] -rotate-6 drop-shadow-[0_12px_32px_rgba(0,0,0,0.6)] md:block lg:w-[340px]"
+          />
         </div>
       </section>
 

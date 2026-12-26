@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+import logo from "@/public/logo.png";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { nav } from "@/lib/site";
@@ -22,12 +24,9 @@ export function Header() {
       <div className={`${container} flex h-16 items-center justify-between`}>
         <Link
           href="/"
-          className="flex min-h-11 items-center gap-2 rounded-control font-display text-h4 font-extrabold focus-visible:outline-none focus-visible:ring-2 ring-accent"
+          className="flex min-h-11 items-center rounded-control focus-visible:outline-none focus-visible:ring-2 ring-accent"
         >
-          <span aria-hidden="true" className="grid size-9 place-items-center rounded-control bg-accent text-small font-extrabold text-accent-on">
-            CC
-          </span>
-          Crunch Cartel
+          <Image src={logo} alt="Crunch Cartel home" priority sizes="61px" className="h-14 w-auto" />
         </Link>
 
         <nav aria-label="Main" className="hidden md:block">

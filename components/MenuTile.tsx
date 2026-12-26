@@ -1,4 +1,5 @@
 import Image from "next/image";
+import logo from "@/public/logo.png";
 import { rupees, type MenuItem } from "@/lib/menu";
 import { whatsappLink } from "@/lib/site";
 import { btn } from "@/lib/ui";
@@ -76,12 +77,7 @@ function PhotoPlaceholder({ className = "" }: { className?: string }) {
       aria-hidden="true"
       className={`grid h-full place-items-center bg-[radial-gradient(circle_at_30%_20%,#2a2418,transparent_60%)] ${className}`}
     >
-      <svg viewBox="0 0 64 64" className="size-16 opacity-60">
-        <circle cx="32" cy="32" r="28" fill="none" stroke="#E8B04A" strokeWidth="3" strokeDasharray="6 5" />
-        <text x="32" y="40" textAnchor="middle" fontSize="22" fontWeight="800" fill="#E8B04A" fontFamily="system-ui">
-          CC
-        </text>
-      </svg>
+      <Image src={logo} alt="" sizes="96px" className="w-24 opacity-40" />
     </div>
   );
 }

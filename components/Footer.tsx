@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import logo from "@/public/logo.png";
 import { displayPhone, nav, site, whatsappLink } from "@/lib/site";
 import { container } from "@/lib/ui";
 
@@ -8,7 +10,7 @@ export function Footer() {
     <footer className="mt-16 border-t border-surface-2 bg-surface">
       <div className={`${container} grid gap-8 py-10 md:grid-cols-3`}>
         <div>
-          <p className="font-display text-h4">Crunch Cartel</p>
+          <Image src={logo} alt="Crunch Cartel" sizes="96px" className="h-24 w-auto" />
           <p className="mt-2 text-small text-muted">Fried chicken and snacks. Delivery only.</p>
         </div>
 
